@@ -1228,6 +1228,41 @@ body.em-logo .chrome.topo .secao{display:inline}
 .g-earth-3d .temas button:hover{border-color:var(--papel)}
 .g-earth-3d .temas button[aria-pressed="true"]{
   background:var(--primaria);border-color:var(--primaria);color:var(--papel)}
+/* ── A INTERFACE QUE SOME ──────────────────────────────────────────────────
+   28/11/2026, pedido do Michel: navegar no 3D com a tela o mais limpa
+   possível. A pílula ACESA fica sólida; as dormentes caem para quase
+   invisíveis — ficam como lembrete de que existem, não como botão.
+
+   ⚑ O HOVER É NO GRUPO, não no botão. Mirar uma pílula para poder ler as
+   outras seria inútil: o que se quer é aproximar a mão da interface e ela
+   voltar inteira. `:focus-within` faz o mesmo pelo teclado.
+
+   ⚑ E A REGRA SÓ VALE ONDE HÁ CURSOR. Em toque não existe hover, e a
+   dormente ficaria ilegível para sempre — foi exatamente o erro que a
+   prévia dos pontos cometeu em 10/11 no iPad do Michel. `any-hover` lê o
+   dispositivo apontador de verdade, inclusive trackpad de tablet; `hover`
+   sozinho mente no iPadOS. */
+@media (any-hover:hover){
+  .g-earth-3d .temas button[aria-pressed="false"]{opacity:.18}
+  /* ⚑ O GRUPO PRECISA RECEBER PONTEIRO. Só os botões tinham
+     `pointer-events:auto`; o contêiner, não — e `:hover` não dispara em
+     elemento que não recebe ponteiro. Sem isto a regra abaixo nunca valia.
+     A auréola de `padding` é o "perto" que o Michel pediu: o cursor não
+     precisa acertar a pílula. O `margin` negativo devolve a posição, para a
+     auréola não deslocar nada. É uma tira estreita no alto à esquerda — o
+     resto do visor continua livre para arrastar o 3D. */
+  .g-earth-3d .temas{pointer-events:auto;
+    padding:clamp(10px,1.4cqh,18px);margin:calc(-1 * clamp(10px,1.4cqh,18px))}
+  .g-earth-3d .temas:hover button[aria-pressed="false"],
+  .g-earth-3d .temas:focus-within button[aria-pressed="false"]{opacity:1}
+}
+/* ── ANCORADAS NO ALTO, À ESQUERDA ─────────────────────────────────────────
+   28/11/2026, a pedido, para testar. Nasceram no pé porque o painel saía
+   delas para cima; subindo as pílulas, o painel passa a descer. Os dois se
+   movem juntos, senão o painel abre longe do botão que o chamou.
+   `--top` é a faixa do chrome alto: abaixo dela não há colisão com o número
+   e o nome da seção. */
+.g-earth-3d .temas{top:calc(var(--top) + clamp(8px,1.4cqh,20px));bottom:auto}
 /* ⚑ ALTURA DO CONTEUDO, ancorada no PE. Com `top` e `bottom` fixos a
    caixa tinha sempre a mesma altura e sobrava vazio embaixo quando o tema
    era curto — o Michel viu isso no iPad em retrato. Agora ela cresce do
@@ -1243,6 +1278,12 @@ body.em-logo .chrome.topo .secao{display:inline}
   opacity:0;pointer-events:none;transform:translateX(-12px);
   transition:opacity .3s ease,transform .3s cubic-bezier(.2,.7,.3,1)}
 .g-earth-3d .painel.on{opacity:1;pointer-events:auto;transform:none}
+/* ⚑ O PAINEL SEGUE AS PÍLULAS. Elas subiram para o alto à esquerda (ver
+   "ANCORADAS NO ALTO"), então ele deixa de crescer do pé para cima e passa
+   a descer do alto. Esta regra vem DEPOIS da de cima de propósito: é ela
+   que tem de vencer a cascata. */
+.g-earth-3d .painel{top:calc(var(--top) + clamp(52px,6.8cqh,96px));bottom:auto;
+  max-height:calc(100cqh - var(--top) - var(--bot) - clamp(60px,8.2cqh,118px))}
 /* ⚑ O ROTULO RECOLHE QUANDO UM PAINEL ABRE. Os dois moram no canto
    inferior esquerdo — o rotulo porque e onde o `earth-3d` sempre o pos, o
    painel porque e de onde os botoes saem — e sobrepostos o painel engolia
