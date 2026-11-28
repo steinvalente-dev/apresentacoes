@@ -3723,6 +3723,12 @@ body.claro .g-viva .anel{border-color:var(--tinta-15);border-top-color:var(--tin
   color:var(--papel);font-weight:600;
   font-size:clamp(12px,1.05cqw,16px);letter-spacing:-.01em;padding:.5em .9em;
   box-shadow:0 1px 9px var(--tinta-45);border:1px solid var(--papel-25)}
+/* o disco da linha, antes do nome da estacao: `sim` no anot o liga, e a cor
+   vem de la — e' a cor da linha que esta sendo citada, nao um token da peca.
+   O anel de papel por fora o separa do fundo da caixa, que e' claro. */
+.g-earth-3d .anot .sim{display:inline-block;width:.64em;height:.64em;
+  border-radius:50%;margin-right:.44em;vertical-align:baseline;
+  box-shadow:0 0 0 1.5px var(--papel),0 0 0 2.4px var(--tinta-45)}
 .g-earth-3d .anot.ctx{background:color-mix(in srgb,var(--papel) 78%,transparent);
   color:var(--tinta);font-weight:600;
   font-size:clamp(10.5px,.88cqw,13.5px);padding:.45em .8em;
@@ -6750,7 +6756,7 @@ window.MSEarth=(function(){
     posto=[];
     if(tAnot){ clearInterval(tAnot); tAnot=null; }
   }
-  function caixa(m3d,txt,pos,tipo,extra){
+  function caixa(m3d,txt,pos,tipo,extra,sim){
     var pop=new m3d.PopoverElement({
       /* ⚑ NASCE FECHADO — 28/11/2026. Abrir um popover faz o mapa se deslocar
          para enquadra-lo. Com quatro estacoes espalhadas por 2,6 km, o visor
@@ -6773,6 +6779,14 @@ window.MSEarth=(function(){
       var nb=document.createElement('b'); nb.textContent=txt; cx.append(nb);
       if(extra.sub){ var sb=document.createElement('s'); sb.textContent=extra.sub; cx.append(sb); }
       d.append(cx);
+    } else if(sim){
+      /* ⚑ `sim` — 28/11/2026. A caixa de contexto nao dizia QUE TIPO de
+         coisa era: "Vila Sonia" podia ser bairro, rua ou estacao. Um disco
+         na cor da linha, antes do nome, resolve sem uma palavra a mais —
+         e' como o proprio mapa do metro se identifica. */
+      var pt=document.createElement('i'); pt.className='sim';
+      pt.style.background=sim; d.append(pt);
+      d.append(document.createTextNode(txt));
     } else d.textContent=txt;
     pop.__abrir=true;
     pop.append(d);
@@ -6986,7 +7000,7 @@ window.MSEarth=(function(){
       var pos={lat:a.lat,lng:a.lng};
       var h=a.h||(a.tipo==='ctx'?62:52);
       haste(m3d,pos,h,cor+(a.tipo==='ctx'?'cc':'ff'),a.tipo==='ctx'?3:5);
-      caixa(m3d,a.rot,{lat:a.lat,lng:a.lng,altitude:h},a.tipo==='ctx'?'ctx':'obra');
+      caixa(m3d,a.rot,{lat:a.lat,lng:a.lng,altitude:h},a.tipo==='ctx'?'ctx':'obra',null,a.sim);
     });
     (anotLiga?(s.ruas||[]):[]).forEach(function(r){
       caixa(m3d,r.rot,{lat:r.lat,lng:r.lng,altitude:r.h||14},'rua');
