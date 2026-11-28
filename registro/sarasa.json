@@ -3,6 +3,14 @@
  "docs": [
   {
    "aba": "marca",
+   "grupo": "Prefeitura de São Paulo",
+   "nome": "bloco de marca · prefeitura",
+   "desc": "Derivado do bloco da Sarasá: herda cor, tipografia e grafismo, e troca a assinatura. Capa e contracapa saem em nome da Prefeitura e da SP Obras, sobre placa clara — marca de órgão público não se recolore, e os dois lockups só existem em versão positiva",
+   "arq": "marca/prefeitura/bloco.html",
+   "ver": "marca/prefeitura/bloco.html"
+  },
+  {
+   "aba": "marca",
    "grupo": "Sarasá",
    "nome": "marca · Sarasá",
    "desc": "Cor, tipografia, lockup medido, grafismo, abertura e contracapa. Levantado do SVG oficial, do CSS do site e do portfólio 2026 — não há manual de marca, e cada valor carrega a sua origem",

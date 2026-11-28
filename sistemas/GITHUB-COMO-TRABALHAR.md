@@ -96,6 +96,61 @@ Token expirado tem outro sintoma, e é fácil de distinguir: **403 do
 próprio GitHub**, com corpo JSON. Barrado por permissão nem chega ao
 GitHub.
 
+## Push aceito e nada muda no ar — o build do Pages em 0 ms
+
+Sintoma: o `git push` passa, o commit está em `main`, e a URL pública
+continua servindo a versão anterior por horas ou dias. Na API, todo
+build aparece como `errored` com **`duration: 0`** e a mensagem genérica
+*"Page build failed."*
+
+**Zero milissegundo quer dizer que o build nem começou.** Não é erro de
+conteúdo — é o cadastro do site no Pages que entrou em estado inválido.
+Como distinguir, antes de caçar causa errada:
+
+- o primeiro build a falhar foi num commit **inócuo**, que só mexeu em
+  `.md` ou no `dados.json`;
+- builds anteriores do mesmo dia levaram 30–70 s e passaram;
+- `status` em `/repos/<dono>/<repo>/pages` está `errored`.
+
+Erro de conteúdo demora: o Jekyll roda, acha o defeito e falha em
+segundos, com mensagem que nomeia o arquivo. Com `.nojekyll` no
+repositório nem isso acontece — o Pages só copia arquivo.
+
+**A cura, pela interface, e é a única que funciona sem token com escopo
+`Pages`:**
+
+1. repositório → **Settings** → **Pages**
+2. em *Build and deployment*, com *Deploy from a branch* selecionado,
+   trocar a **pasta** de `/ (root)` para **`/docs`** e clicar **Save**
+3. abrir o mesmo menu, voltar para **`/ (root)`** e clicar **Save**
+
+São duas gravações de verdade, e é isso que recria o cadastro. Ir até
+*GitHub Actions* e voltar **não resolve**: o botão Save fica desabilitado
+porque nada mudou de fato. Entre o passo 2 e o 3 o site aponta para uma
+pasta que não existe e o build erra — é esperado, dura segundos, e o
+passo 3 desfaz. O build bom vem logo atrás, com duração normal.
+
+Conferir depois pelo tamanho no ar, nunca pelo status sozinho:
+
+```bash
+curl -s --noproxy '*' -o /dev/null -w '%{size_download}\n' \
+  "https://steinvalente-dev.github.io/apresentacoes/<slug>/apresentacao.html?v=$(date +%s)"
+```
+
+**O que NÃO adianta, já testado:** commit vazio para refazer a fila
+(tentado três vezes em 10/11, zero efeito); `POST /pages/builds` pela API
+(o token de apresentações não tem escopo `Pages`, volta 403 *Resource not
+accessible by personal access token*); e esperar — ficou dezoito dias
+quebrado sozinho.
+
+Episódio que gerou esta seção: 10/11/2026, 17h49. Quebrou no commit de
+uma sessão que só editou três `.md` em `sistemas/`, derrubou junto a
+publicação de outra sessão que vinha atrás, e o acervo inteiro ficou
+servindo a versão de 10/11 até 28/11, quando a receita acima resolveu em
+41 segundos. Duas rodadas de trabalho ficaram invisíveis nesse intervalo
+sem ninguém perceber — **por isso a conferência pelo tamanho no ar é
+obrigatória, e não opcional**.
+
 ## Ler o acervo de uma conversa que não é deste Projeto
 
 O método sem dado de cliente mora no repositório público de propósito:

@@ -24,7 +24,7 @@ Códigos de saída: 0 ok · 1 erro de entrada ou de sintaxe · 2 peça já exist
 import argparse, base64, datetime, html, io, json, os, pathlib, re, shutil, subprocess, sys, tempfile
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-MARCAS = ('michel-stein', 'sarasa', 'amaz', 'lavro')
+MARCAS = ('michel-stein', 'sarasa', 'amaz', 'lavro', 'prefeitura')
 LINHA_VOLTAR = '<script defer src="../modulos/ms-voltar.js"></script>\n'
 LIMITE_BASE64 = 8 * 1024 * 1024          # medido JÁ EM BASE64 (o que pesa no HTML); acima disto: arquivo ao lado
 
