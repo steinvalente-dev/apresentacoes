@@ -6752,7 +6752,13 @@ window.MSEarth=(function(){
   }
   function caixa(m3d,txt,pos,tipo,extra){
     var pop=new m3d.PopoverElement({
-      open:true,
+      /* ⚑ NASCE FECHADO — 28/11/2026. Abrir um popover faz o mapa se deslocar
+         para enquadra-lo. Com quatro estacoes espalhadas por 2,6 km, o visor
+         saia correndo para a ultima delas e so depois voltava: era o "ruido
+         de navegacao" que o Michel descreveu. Agora eles abrem DEPOIS que a
+         camera pousa, quando ja estao todos dentro do quadro — e aberto
+         dentro do quadro nao desloca nada. */
+      open:false,
       /* sem isto um clique no mapa fecha a anotação — e ela não volta */
       lightDismissDisabled:true,
       altitudeMode:m3d.AltitudeMode.RELATIVE_TO_GROUND});
@@ -6768,6 +6774,7 @@ window.MSEarth=(function(){
       if(extra.sub){ var sb=document.createElement('s'); sb.textContent=extra.sub; cx.append(sb); }
       d.append(cx);
     } else d.textContent=txt;
+    pop.__abrir=true;
     pop.append(d);
     /* a parada que declara `abre` vira porta: o clique na caixa do 3D abre a
        gaveta. É o gesto natural de quem explora sozinho. */
@@ -6915,6 +6922,17 @@ window.MSEarth=(function(){
     var sl=g.closest('.g-earth-3d'), b=sl&&sl.querySelector('.legenda .tul');
     if(b) b.setAttribute('aria-pressed',liga?'true':'false');
   }
+  /* abre os rotulos so quando a camera parou. `aberturaMs` e' quanto esperar,
+     e quem o define e' o abreTema: 0 quando nao ha voo, o tempo do voo quando ha. */
+  var aberturaMs=0, tAbre=null;
+  function agendaAbertura(){
+    if(tAbre){ clearTimeout(tAbre); tAbre=null; }
+    var abre=function(){
+      posto.forEach(function(e){ if(e&&e.__abrir&&!e.open) e.open=true; });
+    };
+    if(!aberturaMs){ abre(); return; }
+    tAbre=setTimeout(abre,aberturaMs);
+  }
   function alternaAnot(liga){ anotLiga=!!liga; desenhaAnot(); }
   /* chamado pelo handler dos temas, que mora fora deste módulo */
   /* ⚑ O TEMA PODE AFASTAR A CAMERA — 28/11/2026. Ao abrir o `entorno`, o
@@ -6929,12 +6947,17 @@ window.MSEarth=(function(){
   function abreTema(i){
     var antes=temaAberto;
     temaAberto=(i==null?null:+i);
-    desenhaAnot();
     var s=DECK[cur], ts=(s&&s.temas)||[];
     var novo=(temaAberto!=null)?ts[temaAberto]:null;
     var velho=(antes!=null)?ts[antes]:null;
+    /* ⚑ A ORDEM IMPORTA. O voo comeca ANTES de desenhar: assim os rotulos
+       nascem fechados durante a viagem e so abrem no fim, ja dentro do
+       quadro. Desenhar primeiro era o que produzia o salto. */
+    var voa=!!((novo&&novo.range)||(velho&&velho.range));
     if(novo&&novo.range) enquadra(true,novo.range);
     else if(velho&&velho.range) enquadra(true);
+    aberturaMs=voa?2500:0;   /* o voo do `enquadra(true)` leva 2200 ms */
+    desenhaAnot();
   }
   function alternaCafe(liga){ cafeLiga=!!liga; desenhaAnot(); }
   function alternaCaminho(liga){ caminhoLiga=!!liga; desenhaAnot(); }
@@ -6968,6 +6991,27 @@ window.MSEarth=(function(){
     (anotLiga?(s.ruas||[]):[]).forEach(function(r){
       caixa(m3d,r.rot,{lat:r.lat,lng:r.lng,altitude:r.h||14},'rua');
     });
+    /* ── LINHAS E PONTOS DE CONTEXTO ────────────────────────────────────
+       28/11/2026. O entorno do CAAB precisa da Linha 4, das ciclovias e
+       dos pontos de onibus. Geometria do OpenStreetMap, nao decalque.
+
+       `linhas:[{pts,cor,larg,tema}]` — polilinha colada no chao, pelo
+       mesmo `trilha()` do caminho do cafe. `pontos:[{lat,lng,cor,h,tema}]`
+       — haste curta, sem rotulo: quarenta e uma paradas com etiqueta
+       seriam quarenta e uma etiquetas brigando entre si.
+
+       Os dois respeitam `tema` como o `anot`: so entram com aquele painel
+       aberto. Sem os campos, nada muda em peca nenhuma. */
+    (anotLiga?(s.linhas||[]):[]).forEach(function(l){
+      if(l.tema!=null && +l.tema!==temaAberto) return;
+      var pts=(l.pts||[]).map(function(q){ return {lat:q[0],lng:q[1]}; });
+      if(pts.length>1) trilha(m3d,pts,l.cor||FERRO,l.larg||5);
+    });
+    (anotLiga?(s.pontos||[]):[]).forEach(function(q){
+      if(q.tema!=null && +q.tema!==temaAberto) return;
+      haste(m3d,{lat:q.lat,lng:q.lng},q.h||22,(q.cor||FERRO)+'e6',q.esp||3);
+    });
+    agendaAbertura();
     /* O PROCESSO DO CAFÉ. Haste em acento, para separar da edificação já no
        primeiro olhar, e a caixa com número + parada + etapa. */
     var ACENTO=tok('--m-acento')||tok('--acento');
