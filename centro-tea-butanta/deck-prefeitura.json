@@ -380,7 +380,6 @@
     },
     {
      "bt": "leitura do tombamento",
-     "t": "a proteção como liberdade",
      "itens": [
       [
        "01",
@@ -623,6 +622,24 @@
    "dn": "03",
    "dt": "a proposta de intervenção",
    "ds": "A planta, camada por camada: do que o conjunto é hoje ao que ele passa a ser."
+  },
+  {
+   "g": "sequencia",
+   "kick": "o projeto, planta a planta",
+   "sangra": 1,
+   "guarda": 1,
+   "items": [
+    {
+     "src": "planta-terreo.webp",
+     "t": "pavimento térreo",
+     "cap": ""
+    },
+    {
+     "src": "planta-superior.webp",
+     "t": "pavimento superior",
+     "cap": ""
+    }
+   ]
   },
   {
    "g": "sequencia",
