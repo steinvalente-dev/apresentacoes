@@ -1216,6 +1216,11 @@ body.em-logo .chrome.topo .secao{display:inline}
    ⚑ O PAINEL NAO ROUBA O TECLADO. O visor ja disputa teclado com o deck
    (ver o `veu` e o botao `sair`); os botoes de tema sao DOM comum, com
    `pointer-events` proprio, e nao entram nessa disputa.          */
+/* ⚑ `color-scheme` no visor: terceira tentativa de tema claro. O
+   renderizador vetorial do Maps consulta esta propriedade; a peca roda
+   em fundo escuro e sem declaracao ele herdava escuro. Inofensivo se
+   ignorado. Ver as duas outras tentativas no carregador da API. */
+.g-earth-3d .visor{color-scheme:light}
 .g-earth-3d .temas{position:absolute;left:var(--gut);z-index:4;
   bottom:calc(var(--bot) + clamp(14px,2.2cqh,32px));
   display:flex;flex-wrap:wrap;gap:clamp(6px,.6cqw,10px);max-width:46cqw}
@@ -5337,7 +5342,7 @@ function tpl(s){
             + s.temas.map((x,i)=>`<button type="button" class="tm" data-tm="${i}"`
                 + ` aria-pressed="false">${x.bt||x.t||('tema '+(i+1))}</button>`).join('')
             + `</div>`
-            + s.temas.map((x,i)=>`<div class="painel" data-tm="${i}">`
+            + s.temas.map((x,i)=>`<div class="painel" data-tm="${i}"${x.semFotos?' data-nofotos="1"':''}>`
                 /* ⚑ IMAGEM PEQUENA E' CLICAVEL, por padrao. Pedido do
                    Michel em 06/11: "toda imagem pequena e' clicavel e ela
                    aparece em tela cheia depois". A prancha do painel ganha
@@ -6387,8 +6392,13 @@ addEventListener('click',function(e){
          se duplicam por tema — entao o JS a move para o painel que abre,
          no topo. Painel que ja tem prancha propria (o do tombamento) nao
          a recebe: ali quem manda e o mapa, decisao do Michel. */
+      /* ⚑ `semFotos` no tema, 28/11/2026. A tira de 24 fotos da visita nao
+         cabe em todo painel: no `entorno` o assunto e' a cidade, nao o
+         lugar, e a galeria so fazia ruido. Mesma logica do painel que ja
+         tem prancha propria — quem declara o campo nao recebe a tira. */
       var f=sl.querySelector('.fotos');
-      if(f && !p.querySelector('figure')) p.insertBefore(f, p.firstChild);
+      if(f && !p.querySelector('figure') && !p.dataset.nofotos)
+        p.insertBefore(f, p.firstChild);
     }
   }
   /* anotação presa a este tema acende junto com o painel, e só com ele */
@@ -6921,11 +6931,16 @@ window.MSEarth=(function(){
     (anotLiga?(s.anot||[]):[]).forEach(function(a){
       /* presa a um tema: só entra com aquele painel aberto */
       if(a.tema!=null && +a.tema!==temaAberto) return;
-      var cor=a.tipo==='ctx'?FERRO:VINHO;
+      /* ⚑ `cor` NO PROPRIO ANOT, 28/11/2026. A cor saia so do `tipo`: ferro
+         para contexto, vinho para obra. Os raios caminhaveis do metro pedem
+         o amarelo da Linha 4 — e e' a cor que diz do que se esta falando,
+         nao a hierarquia. `op` e' o par de alfas em hexadecimal: traco e
+         preenchimento, nessa ordem. Sem os dois campos nada muda. */
+      var cor=a.cor||(a.tipo==='ctx'?FERRO:VINHO);
       if(a.anel&&a.anel.length){
         var anel=a.anel.map(function(q){ return {lat:q[0],lng:q[1]}; });
-        area(m3d,anel,cor+(a.tipo==='ctx'?'e6':'ff'),
-             cor+(a.tipo==='ctx'?'1a':'38'), a.tipo==='ctx'?2.5:4.5);
+        var op=a.op||(a.tipo==='ctx'?['e6','1a']:['ff','38']);
+        area(m3d,anel,cor+op[0],cor+op[1], a.esp||(a.tipo==='ctx'?2.5:4.5));
       }
       var pos={lat:a.lat,lng:a.lng};
       var h=a.h||(a.tipo==='ctx'?62:52);
@@ -7122,6 +7137,24 @@ window.MSEarth=(function(){
           /* MapMode, nao Map3DMode. SATELLITE e nao HYBRID: o hibrido cobre
              a cidade de pinos de restaurante e rotulo de rua. */
           mode:m3d.MapMode?m3d.MapMode.SATELLITE:'SATELLITE'});
+        /* ⚑ TEMA CLARO, SEGUNDA TENTATIVA — 28/11/2026. O parametro
+           `colorScheme=LIGHT` no bootstrap nao bastou: o Michel continua
+           vendo o modo vetorial em azul-marinho. Aqui tentamos a
+           propriedade no proprio elemento, que e' onde a API 2D a expoe.
+
+           Atribuicao SOLTA, depois de construido, e dentro de try: propriedade
+           desconhecida num custom element nao faz nada, mas passar opcao
+           desconhecida no construtor pode derrubar a criacao do visor — e
+           visor que nao abre custa a prancha inteira.
+
+           Se nem isto pegar, a resposta e' que o Map3DElement nao expoe tema,
+           e o unico caminho e' um Map ID com estilo na nuvem — que resolveria
+           de uma vez o tema E os pontos de interesse comerciais. */
+        try{
+          var CS=(window.google&&google.maps&&google.maps.ColorScheme)||null;
+          if(CS&&CS.LIGHT) mapa.colorScheme=CS.LIGHT;
+          else mapa.colorScheme='LIGHT';
+        }catch(e){}
         vis.insertBefore(mapa,vis.firstChild);
         setTimeout(function(){
           var d=diagnostica(); if(d){ falha(d); return; }
