@@ -6917,7 +6917,25 @@ window.MSEarth=(function(){
   }
   function alternaAnot(liga){ anotLiga=!!liga; desenhaAnot(); }
   /* chamado pelo handler dos temas, que mora fora deste módulo */
-  function abreTema(i){ temaAberto=(i==null?null:+i); desenhaAnot(); }
+  /* ⚑ O TEMA PODE AFASTAR A CAMERA — 28/11/2026. Ao abrir o `entorno`, o
+     visor saltava para outro centro: os popovers das estacoes sao ancorados
+     longe, e o mapa seguia o ultimo deles — a Sao Paulo-Morumbi, a 2,6 km.
+     O Michel nao quer viajar ate la; quer AFASTAR e continuar vendo a
+     chacara no meio.
+
+     Entao o tema declara `range`, e a camera vai para a ANCORA com aquele
+     alcance. Fechando, volta ao alcance de sempre. Tema sem o campo nao
+     mexe em camera nenhuma — o comportamento antigo fica intacto. */
+  function abreTema(i){
+    var antes=temaAberto;
+    temaAberto=(i==null?null:+i);
+    desenhaAnot();
+    var s=DECK[cur], ts=(s&&s.temas)||[];
+    var novo=(temaAberto!=null)?ts[temaAberto]:null;
+    var velho=(antes!=null)?ts[antes]:null;
+    if(novo&&novo.range) enquadra(true,novo.range);
+    else if(velho&&velho.range) enquadra(true);
+  }
   function alternaCafe(liga){ cafeLiga=!!liga; desenhaAnot(); }
   function alternaCaminho(liga){ caminhoLiga=!!liga; desenhaAnot(); }
   function desenhaAnot(){
@@ -7010,10 +7028,10 @@ window.MSEarth=(function(){
      A cura e fixar as propriedades no fim do voo. Depois disso a orbita
      escrever so `heading` e seguro: o quadro que ela reaplica ja e o
      canonico. */
-  function enquadra(anim){
+  function enquadra(anim,alcance){
     if(!mapa||!ANCORA) return;
     var alvo={center:{lat:ANCORA.lat,lng:ANCORA.lng,altitude:ANCORA.alt},
-              range:CAM.range,tilt:CAM.tilt,heading:CAM.heading};
+              range:alcance||CAM.range,tilt:CAM.tilt,heading:CAM.heading};
     function fixa(){
       if(!mapa) return;
       mapa.center=alvo.center; mapa.range=alvo.range;
