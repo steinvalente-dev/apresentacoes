@@ -1224,7 +1224,11 @@ body.em-logo .chrome.topo .secao{display:inline}
   letter-spacing:.05em;color:var(--papel);
   background:color-mix(in srgb,var(--tinta) 58%,transparent);
   border:1.5px solid var(--papel-40);border-radius:999px;
-  padding:.62em 1.15em;transition:background .22s ease,border-color .22s ease}
+  padding:.62em 1.15em;
+  /* a opacidade entra na transicao junto com a borda: a pilula dormente
+     acende e apaga em rampa, no mesmo tempo do realce da borda, em vez de
+     piscar. 28/11, pedido do Michel. */
+  transition:background .22s ease,border-color .22s ease,opacity .26s ease}
 .g-earth-3d .temas button:hover{border-color:var(--papel)}
 .g-earth-3d .temas button[aria-pressed="true"]{
   background:var(--primaria);border-color:var(--primaria);color:var(--papel)}
@@ -6631,8 +6635,19 @@ window.MSEarth=(function(){
        `Cannot read properties of undefined (reading 'keys')`. */
     promessa=new Promise(function(ok,erro){
       var s=document.createElement('script');
+      /* ⚑ `colorScheme=LIGHT` — 28/11/2026. Sem ele a API segue o sistema, e
+         a peca roda em fundo escuro: o mapa abria em modo noturno, azul
+         marinho, que o Michel leu como pouco legivel em projecao. Parametro
+         de bootstrap documentado; canal que nao o conheca simplesmente o
+         ignora, entao nao ha risco de quebrar o visor.
+
+         NAO ADIANTA PARA O SATELITE. Se o que esta na tela sao as fotos
+         aereas, elas nao tem tema claro ou escuro — sao fotos. Este
+         parametro so muda o mapa VETORIAL, que e' o que aparece quando os
+         tiles fotorrealistas nao entram. Ver a nota do `mode`, abaixo. */
       s.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(k)
-           +'&v='+encodeURIComponent(canal())+'&libraries=maps3d&language=pt-BR&region=BR';
+           +'&v='+encodeURIComponent(canal())
+           +'&libraries=maps3d&language=pt-BR&region=BR&colorScheme=LIGHT';
       s.async=true; s.onload=ok;
       s.onerror=function(){ promessa=null; erro(new Error('rede')); };
       document.head.appendChild(s);
