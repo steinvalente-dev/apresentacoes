@@ -29,27 +29,64 @@ coisas:
 
 1. `centro-tea-butanta/fonte/` — as imagens da peça original, que são as
    mesmas. Ficam só lá de propósito: duplicá-las somava 55 MB ao repositório.
-2. `planta-terreo.webp` e `planta-superior.webp` — a planta viva nova, que
-   **não entra no acervo**: é prancha definitiva de terceiro, e o repositório
-   é aberto. Elas vivem fora do git.
+2. As **seis folhas da planta** (`planta-terreo`, `planta-superior`,
+   `planta-usos`, `planta-construir`, `planta-demolir`, `planta-fluxos`,
+   todas `.webp`), que **não entram no acervo**: são pranchas definitivas de
+   terceiro, e o repositório é aberto. Elas vivem fora do git.
 
 Então, antes de montar, copie as duas coisas para uma pasta de trabalho e
 aponte o `--img` para ela.
 
-### Se as duas plantas tiverem sumido
+### Se as seis plantas tiverem sumido — a receita inteira
 
-Elas se refazem dos PDFs definitivos, em `Z:\…\CAAB…\` — os arquivos
-`CAAB-LEV-Implanta__o_legenda.pdf` (térreo) e
-`CAAB-LEV-Implanta__o_legenda_superior.pdf` (superior):
+Elas se refazem dos PDFs em `Z:\…\CAAB…\`. Todos são A3, 1191 × 842 pt, uma
+página. **Mas vêm com enquadramentos diferentes**, e isso é o ponto: o
+gabarito `camadas` só funciona se o desenho não se mexer ao trocar de vista.
 
-    pdftoppm -r 300 -png -singlefile <entrada>.pdf planta
-    # 4963 × 3509 px
-    cwebp -q 82 planta.png -o planta-terreo.webp
+Deslocamento de cada folha em relação ao térreo, medido por correlação de
+fase a 150 dpi e confirmado com resíduo zero (escala 1,000 em todas — é
+translação pura, não há erro de zoom):
 
-Rasterizado de propósito: o `pdftocairo -svg` destes dois sai com **120 MB e
+| folha | PDF | dx | dy |
+|---|---|---|---|
+| térreo | `CAAB-LEV-Implanta__o_legenda.pdf` | 0 | 0 |
+| superior | `CAAB-LEV-Implanta__o_legenda_superior.pdf` | −32 | +124 |
+| usos | `CAAB_layout_usos.pdf` | +71 | +2 |
+| construir | `CAAB_layout_construir.pdf` | +71 | +2 |
+| demolir | `CAAB_layout_demolir.pdf` | +71 | +2 |
+| fluxos | `CAAB_layout_fluxos.pdf` | +71 | +2 |
+
+As quatro de layout são idênticas entre si — a equipe acertou nelas; quem
+destoa é a superior.
+
+A 300 dpi (dobro dos valores acima) a janela comum é **4755 × 3261**, e o
+recorte de cada folha sai com `pdftoppm -r 300 -x <x> -y <y> -W 4755 -H 3261`:
+
+    térreo     -x 142 -y 248          superior   -x 208 -y   0
+    usos       -x   0 -y 244          construir  -x   0 -y 244
+    demolir    -x   0 -y 244          fluxos     -x   0 -y 244
+
+(o `-x 208` da superior já traz o acerto de 2 px que a correlação a 300 dpi
+ainda acusava depois do recorte.)
+
+Depois, reduzir para **3600 px de largura** e gravar em WebP q84. Por que
+3600: a 2600 a linha já borra no zoom da lupa, e 4755 custa 4,6 MB a mais
+sem ganho visível. Se o Michel quiser zoom mais fundo, é trocar esse número.
+
+⚑ O slide pede `tipo:'desenho'`. Sem ele o `montar` aplica o perfil `padrao`
+e reduz a planta a 1800 px — foi o que aconteceu na primeira versão, com o
+perfil `sequencia`, e os nomes dos ambientes sumiram.
+
+Rasterizado de propósito: o `pdftocairo -svg` destes sai com **120 MB e
 428 mil paths**, porque as hachuras do CAD vêm explodidas. Se a equipe
-reexportar com hachura como padrão, o vetor passa a valer a pena e o zoom da
-planta viva fica real.
+reexportar com hachura como padrão, o vetor passa a valer a pena.
+
+### O que as folhas NÃO trazem
+
+Nenhuma das quatro de layout tem legenda — só escala gráfica. Então **não há
+no material o que significa cada cor dos usos, nem o que é a seta vermelha e
+o que é a azul nos fluxos.** As legendas do deck dizem o que é seguro dizer e
+param aí. Confirmar com a equipe antes de afirmar mais.
 
 ## O que muda em relação à original
 
@@ -61,3 +98,6 @@ planta viva fica real.
   comentário no `LOGO_CANTO` de `marca/prefeitura/bloco.html`
 - contracapa com uma linha discreta de crédito ao Estúdio Sarasá
 - na cópia de entrega, o chip "voltar ao acervo" não é desenhado
+- a planta viva é o gabarito `camadas`: seis vistas em registro, pílula para
+  trocar e lupa com zoom que não se perde na troca
+- um slide de orçamento preliminar, último antes do fecho

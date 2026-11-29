@@ -1289,6 +1289,86 @@ body.em-logo .chrome.topo .secao{display:inline}
    `--top` é a faixa do chrome alto: abaixo dela não há colisão com o número
    e o nome da seção. */
 .g-earth-3d .temas{top:calc(var(--top) + clamp(8px,1.4cqh,20px));bottom:auto}
+
+/* ══ CAMADAS ══ a mesma planta em vistas alternativas ══════════════════════
+   29/11/2026, CAAB. A equipe desenhou o térreo cinco vezes — a planta limpa,
+   os usos, o que se constrói, o que se demole e os fluxos — mais o pavimento
+   superior.
+
+   ⚑ NÃO SÃO SOBREPOSIÇÕES, e por isso o gabarito TROCA a vista em vez de
+   empilhar camadas. Medido folha a folha contra a base: 80% a 98% dos pixels
+   mudam, e 95% a 98% dessas mudanças caem onde a base JÁ tinha desenho. Cada
+   folha redesenha a planta inteira esmaecida e acrescenta a sua informação.
+   Extrair "a camada azul" como PNG transparente seria inventar um desenho que
+   a equipe não fez.
+
+   ⚑ O QUE FAZ A TROCA VALER É O REGISTRO. As seis folhas vinham com
+   enquadramentos diferentes — as quatro novas deslocadas 71 px e a superior
+   outros 124 px, medidos por correlação de fase a 150 dpi. Recortadas numa
+   janela comum, encaixam com resíduo ZERO: o prédio não se mexe ao trocar de
+   pílula. É isso, e só isso, que deixa comparar demolição com construção.
+
+   A geometria é a do `sequencia.sangra`: planta à direita em altura cheia,
+   faixa à esquerda com título, legenda e as pílulas. */
+.g-camadas{--pl-ar:1.458;
+  --pl-w:min(calc(100cqh * var(--pl-ar)), 72cqw);
+  --faixa:calc(100cqw - var(--pl-w));
+  --faixa-util:calc(var(--faixa) - var(--gut) - clamp(10px,1.2cqw,24px))}
+.g-camadas .wrap{position:static;max-width:none}
+.g-camadas .cmp{position:absolute;inset:0;z-index:0;cursor:zoom-in}
+.g-camadas .cmp img{position:absolute;top:0;right:0;bottom:0;
+  height:100%;width:var(--pl-w);object-fit:contain;object-position:right center;
+  opacity:0;transition:opacity .45s ease}
+.g-camadas .cmp img.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.g-camadas .cmp img{transition:none}}
+.g-camadas .kick,.g-camadas h1,.g-camadas .sub{
+  position:relative;z-index:3;max-width:var(--faixa-util)}
+.g-camadas h1{font-size:clamp(21px,2.1cqw,38px);line-height:1.06}
+.g-camadas .kick{letter-spacing:.18em}
+/* ⚑ LEGENDA E PÍLULAS NA MESMA FAIXA, EM COLUNA. Primeira tentativa foi
+   posicionar as duas por `bottom` com uma folga fixa para as pílulas — e
+   com seis vistas a fileira quebra em duas linhas, cresce para cima e a
+   legenda entra por baixo dela. Uma caixa só, ancorada no pé, resolve para
+   qualquer número de pílulas e qualquer tamanho de tela. */
+.g-camadas .cmfaixa{position:absolute;z-index:4;left:var(--gut);
+  width:var(--faixa-util);
+  bottom:calc(var(--bot) + clamp(14px,2.2cqh,32px));
+  display:flex;flex-direction:column;gap:clamp(10px,1.5cqh,20px)}
+.g-camadas .cmleg span{display:none;font-size:clamp(11px,.92cqw,17px);
+  line-height:1.45;color:var(--acento)}
+.g-camadas .cmleg span.on{display:block}
+/* ⚑ as pílulas aqui são ESCURAS SOBRE CLARO, ao contrário das do earth-3d:
+   lá elas flutuam sobre foto de satélite, aqui sobre a faixa de papel. A
+   ativa é a mesma: cheia, na primária. */
+.g-camadas .temas{display:flex;flex-wrap:wrap;gap:clamp(6px,.6cqw,10px)}
+.g-camadas .temas button{cursor:pointer;
+  font-family:var(--f-corpo);font-weight:600;font-size:clamp(10px,.84cqw,14px);
+  letter-spacing:.05em;color:var(--acento);background:transparent;
+  border:1.5px solid var(--acento-25);border-radius:999px;padding:.62em 1.15em;
+  transition:background .22s ease,border-color .22s ease,color .22s ease}
+.g-camadas .temas button:hover{border-color:var(--acento)}
+.g-camadas .temas button[aria-pressed="true"]{
+  background:var(--primaria);border-color:var(--primaria);color:var(--papel)}
+/* dentro da lupa o fundo é escuro: as pílulas voltam ao desenho do earth-3d */
+.g-camadas .ptlupa .temas{position:absolute;z-index:4;
+  left:50%;transform:translateX(-50%);width:auto;
+  max-width:86cqw;justify-content:center;
+  bottom:calc(var(--bot) + clamp(48px,5.6cqh,78px))}
+.g-camadas .ptlupa .temas button{color:var(--papel);
+  background:color-mix(in srgb,var(--tinta) 58%,transparent);
+  border-color:var(--papel-40)}
+.g-camadas .ptlupa .temas button:hover{border-color:var(--papel)}
+.g-camadas .ptlupa .temas button[aria-pressed="true"]{
+  background:var(--primaria);border-color:var(--primaria);color:var(--papel)}
+/* ⚑ e o título e a legenda da lupa INVERTEM. Os da casa são creme sobre um
+   escurecimento, porque a lupa comum amplia FOTO. Esta amplia papel branco:
+   creme sobre branco é texto que não existe. */
+.g-camadas .ptlupa .pltit{color:var(--tinta);
+  background:linear-gradient(to bottom,
+    color-mix(in srgb,var(--papel) 92%,transparent),transparent)}
+.g-camadas .ptlupa .plcap{display:none}
+.g-camadas .ptlupa .pltit span{display:block;max-width:58ch;margin:.55em auto 0;
+  font-size:clamp(11px,.95cqw,17px);line-height:1.4;color:var(--acento)}
 /* ⚑ ALTURA DO CONTEUDO, ancorada no PE. Com `top` e `bottom` fixos a
    caixa tinha sempre a mesma altura e sobrava vazio embaixo quando o tema
    era curto — o Michel viu isso no iPad em retrato. Agora ela cresce do
@@ -2162,6 +2242,16 @@ body.esc #minfo .mfoto,body.terra #minfo .mfoto{border-color:var(--papel-25)}
 body.no-fim .secao,body.no-fim .chrome.topo .marca,body.no-fim .chrome.pe .pj{opacity:0}
 body.no-fim .chrome{opacity:1;pointer-events:none}
 body.no-fim .dots,body.no-fim .nav{pointer-events:auto}
+
+/* ⚑ COM A LUPA ABERTA, O CHROME SAI DA FRENTE. A lupa mora DENTRO do slide
+   e o `.chrome` mora FORA dele: o z-index 30 dela está preso ao contexto de
+   empilhamento do slide e nunca alcança o 9 dele. Resultado, medido em
+   29/11/2026 na planta do CAAB: o número da prancha e o nome do projeto
+   ficavam impressos sobre o desenho ampliado. É o mesmo pedido que o Michel
+   fez em 10/11 para o chip "voltar ao acervo" na imagem em tela cheia —
+   aberto o detalhe, a moldura some.
+   ⚑ DEPOIS do `no-fim` de propósito: mesma especificidade, manda a última. */
+body.pt-lupa .chrome{opacity:0;pointer-events:none}
 /* no slide de mapa em sangria a marca do alto-direita cairia sobre o mapa */
 body:has(.slide.ativo.temmapa) .chrome.topo .marca{opacity:0}
 
@@ -4659,6 +4749,15 @@ const DECK=[
      → sistemas/gabaritos/modelo.md · modelo PÚBLICO
    {g:'viva',src:'planta-interativa.html',alt:'',h2:'',cap:''}
      → a peça vizinha dentro do slide; `src` RELATIVO, mesma pasta
+   {g:'camadas',tipo:'desenho',kick:'',t:'',sub:'',
+     items:[{src:'planta-a.webp',t:'rótulo da pílula',cap:'o que esta vista mostra'},
+            {src:'planta-b.webp',t:'outra vista',     cap:''}]}
+     → a MESMA planta em vistas alternativas, uma pílula cada, com lupa.
+       ⚑ As imagens têm de estar EM REGISTRO — mesmo recorte, mesma escala.
+         Sem isso o desenho pula a cada pílula e o gabarito não serve para
+         nada. Conferir por correlação de fase antes de montar.
+       ⚑ `tipo:'desenho'` quase sempre: sem ele o `montar` reduz a planta ao
+         perfil `padrao` (1800 px) e os nomes dos ambientes somem no zoom.
    Abertura em dois momentos (capa da frente com título dentro):
    {g:'marca',dois:1,fundo:1,esc:1,lockup:1,papel:'',descritor:'',site:'',
      kick:'',t:'',sub:'',pe:''}                                            */
@@ -4723,7 +4822,7 @@ const EXIGE={
   conceitos:['itens'], confronto:['lados'],
   avulso:['grupos'], plug:['ancoras'], duasfrentes:['esq','dir'],
   divisor:['dt'], 'earth-3d':['lat','lng'], 'modelo-3d':['modelo'], viva:['src'],
-  sequencia:['items'], tempo:['items']
+  sequencia:['items'], tempo:['items'], camadas:['items']
   /* `meia` sai do EXIGE em 30/10/2026: passou a aceitar `src` OU `imgs`
      (pilha que corre na direita). A checagem foi para dentro do gabarito. */
 };
@@ -5515,6 +5614,48 @@ function tpl(s){
     return `<div class="pcols${s.alto?' alto':''}${s.meia?' meia':''}">`
       + `<div class="iso${s.troca?'':' rev'}">${isometrico(s.iso,s.esc)}</div>`
       + `<div class="wrap">${k}${t}${sub}${miolo}</div></div>`;
+  }
+  if(s.g==='camadas'){
+    /* uma pilha de imagens EM REGISTRO e uma pílula por vista. Ver "CAMADAS"
+       no CSS: as folhas não se somam, elas se substituem — o que o gabarito
+       garante é que o desenho não se mexe entre uma e outra. */
+    const it=s.items||[];
+    const pilha=`<div class="cmp" data-pt="cm" aria-label="Ampliar a planta">`
+      + it.map((x,i)=>`<img decoding="async" data-cm="${i}" class="${i?'':'on'}"`
+          + ` src="${IMG[x.src]||x.src}" alt="${(x.t||'').replace(/"/g,'&quot;')}"`
+          + ` onerror="this.dataset.err=1">`).join('')
+      + `</div>`;
+    const pils=(n)=>`<div class="temas" role="group" aria-label="${n}">`
+      + it.map((x,i)=>`<button type="button" data-cm="${i}"`
+          + ` aria-pressed="${i?'false':'true'}">${x.t||('vista '+(i+1))}</button>`).join('')
+      + `</div>`;
+    const legs=it.some(x=>x.cap)
+      ? `<div class="cmleg">`+it.map((x,i)=>
+          `<span data-cm="${i}" class="${i?'':'on'}">${x.cap?RS(x.cap):''}</span>`).join('')+`</div>`
+      : '';
+    /* ⚑ `data-camadas` na lupa: ela NÃO corre sozinha e NÃO zera o zoom ao
+       trocar de vista. Zerar seria jogar fora o registro — o valor está em
+       ampliar uma ala e piscar entre demolir e construir no mesmo lugar. */
+    const lupa=`<div class="ptlupa" data-pt="cm" data-camadas="1"><div class="plh">`
+      + it.map((x,i)=>`<img decoding="async" data-cm="${i}" src="${IMG[x.src]||x.src}"`
+          + ` data-t="${(x.t||'').replace(/"/g,'&quot;')}"`
+          + ` data-cap="${(x.cap||'').replace(/"/g,'&quot;')}"`
+          + ` alt="${(x.t||'').replace(/"/g,'&quot;')}">`).join('')
+      + `</div><div class="plcap"></div>`
+      + `<button type="button" class="plfecha" data-pl="fecha" aria-label="Fechar">&#10005;</button>`
+      + pils('vistas da planta, ampliada')
+      + `<div class="plbar">`
+      +   `<button type="button" data-pl="menos" aria-label="Afastar">`
+      +     `<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>`
+      +   `<b></b>`
+      +   `<button type="button" data-pl="mais" aria-label="Aproximar">`
+      +     `<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>`
+      +   `<hr><button type="button" data-pl="ajusta" aria-label="Ajustar">`
+      +     `<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5"/></svg>`
+      +   `</button></div></div>`;
+    return `<div class="wrap">${k}${t}${sub}${pilha}`
+      + `<div class="cmfaixa rev">${legs}${pils('vistas da planta')}</div>`
+      + lupa+`</div>`;
   }
   if(s.g==='tabela'){
     const f=s.fecho?`<p class="sub rev" style="max-width:56ch">${s.fecho}</p>`:'';
@@ -7892,6 +8033,57 @@ window.MSModelo=(function(){
   window.__msTinta={vai:vai, pinta:pinta};
 })();
 
+/* ─── CAMADAS: a pílula troca a vista da planta ────────────────────────────
+   29/11/2026. Um só handler serve as DUAS barras de pílula — a do slide e a
+   de dentro da lupa — porque os dois estados têm de andar juntos: ampliar,
+   trocar de vista e fechar a lupa tem de deixar o slide mostrando a vista
+   que ficou na tela, e não a de antes.
+   ⚑ NA CAPTURA, como o resto da interface deste deck: o clique no slide
+   avança de quadro, e sem parar o evento aqui trocar de pílula também
+   mudaria de slide.
+   ───────────────────────────────────────────────────────────────────────── */
+(function(){
+  function troca(sl,k){
+    if(!sl) return;
+    k=+k;
+    [].forEach.call(sl.querySelectorAll('[data-cm]'),function(el){
+      var meu=(+el.dataset.cm===k);
+      if(el.tagName==='BUTTON') el.setAttribute('aria-pressed',String(meu));
+      else el.classList.toggle('on',meu);
+    });
+    var l=sl.querySelector('.ptlupa[data-camadas]');
+    if(l){
+      var n=l.querySelectorAll('.plh img').length;
+      var b=l.querySelector('.plbar b'); if(b) b.textContent=(k+1)+' / '+n;
+      var im=l.querySelector('.plh img.on');
+      var t=l.querySelector('.pltit'), c=l.querySelector('.plcap');
+      /* ⚑ título E legenda no TOPO, juntos. No rodapé da lupa de camadas já
+         moram as pílulas e a barra de zoom; a legenda da casa, que é de
+         rodapé, entrava por baixo das duas. */
+      if(im&&t) t.innerHTML=(im.dataset.t?'<b>'+im.dataset.t+'</b>':'')
+                           +(im.dataset.cap?'<span>'+im.dataset.cap+'</span>':'');
+      if(c) c.innerHTML='';
+      /* o zoom é do QUADRO, não da imagem: a vista nova entra na mesma
+         ampliação e no mesmo ponto. É o que torna a comparação possível. */
+      if(window.__msPtAplica) window.__msPtAplica();
+    }
+  }
+  addEventListener('click',function(e){
+    if(!e.target.closest) return;
+    var bt=e.target.closest('.g-camadas .temas button[data-cm]');
+    if(bt){ e.preventDefault(); e.stopPropagation();
+            troca(bt.closest('.slide'),bt.dataset.cm); return; }
+    /* a planta abre a lupa pelo handler geral de `[data-pt]`; aqui só
+       re-sincronizamos depois, para a lupa nascer na vista que estava na
+       tela em vez de voltar sempre à primeira. */
+    var pl=e.target.closest('.g-camadas .cmp');
+    if(pl){
+      var sl=pl.closest('.slide'), at=sl.querySelector('.cmp img.on');
+      if(at) setTimeout(function(){ troca(sl,at.dataset.cm); },0);
+    }
+  },true);
+})();
+
 /* ─── PONTOS DA SEQUENCIA: carrossel em tela cheia, com zoom ───────────────
    06/11/2026. O ponto nasce num quadro e fica. Clicar abre a pilha daquele
    ponto; a pilha corre sozinha e para no botao; a imagem aceita zoom.
@@ -7923,7 +8115,11 @@ window.MSModelo=(function(){
     var L=imgs(l); if(!L.length) return;
     i=(k+L.length)%L.length;
     L.forEach(function(x,n){ x.classList.toggle('on',n===i); });
-    zera();
+    /* ⚑ LUPA DE CAMADAS: o zoom NÃO se perde ao trocar de vista. Zerar aqui
+       jogaria fora o registro entre as folhas, que é o motivo de elas
+       existirem: ampliar uma ala e piscar entre demolir e construir no mesmo
+       lugar. Para a lupa comum — pilha de fotos — zerar continua certo. */
+    if(l.dataset.camadas) aplica(); else zera();
     var c=l.querySelector('.plcap'), d=L[i].dataset;
     /* 09/11/2026 — titulo no topo, legenda embaixo: a .plbar cobria o titulo. */
     var t=l.querySelector('.pltit');
@@ -7934,7 +8130,11 @@ window.MSModelo=(function(){
     if(b) b.textContent=(i+1)+' / '+L.length;
   }
   function anda(){ if(!aberto||pausado) return; mostra(aberto,i+1); }
-  function relogio(){ clearInterval(timer); timer=setInterval(anda,4200); }
+  function relogio(){ clearInterval(timer);
+    /* a lupa de camadas não corre sozinha: qual vista mostrar é decisão de
+       quem lê, e uma planta trocando de cor a cada 4 s seria só susto. */
+    if(aberto&&aberto.dataset.camadas) return;
+    timer=setInterval(anda,4200); }
   function pausa(v){
     pausado=v;
     var bt=aberto&&aberto.querySelector('[data-pl="pausa"]');
@@ -7977,6 +8177,11 @@ window.MSModelo=(function(){
     setTimeout(function(){ if(!l.classList.contains('vis')) l.classList.remove('on'); },170);
   }
   window.__msFechaPt=fecha;
+  /* ⚑ exposto para o handler das CAMADAS: quem troca a vista por pílula
+     passa por fora deste driver, e sem reaplicar a transformação a imagem
+     nova entra sem zoom — medido em 29/11, o zoom se perdia na troca. O
+     estado (escala e deslocamento) continua morando aqui. */
+  window.__msPtAplica=aplica;
 
   /* ── PREVIA NO HOVER DO PONTO ──────────────────────────────────────────
      10/11/2026, pedido do Michel. Mirar o cursor na bolinha mostra um

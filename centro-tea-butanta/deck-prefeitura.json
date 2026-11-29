@@ -2401,20 +2401,41 @@
    "ds": "A planta, camada por camada: do que o conjunto é hoje ao que ele passa a ser."
   },
   {
-   "g": "sequencia",
-   "kick": "o projeto, planta a planta",
-   "sangra": 1,
-   "guarda": 1,
+   "g": "camadas",
+   "tipo": "desenho",
+   "kick": "o projeto",
+   "t": "a planta, vista a vista",
+   "sub": "Seis desenhos do mesmo recorte: a planta não se move ao trocar de vista. Clique nela para ampliar — o zoom se mantém de uma vista para a outra.",
    "items": [
     {
      "src": "planta-terreo.webp",
-     "t": "pavimento térreo",
-     "cap": ""
+     "t": "térreo",
+     "cap": "O pavimento térreo, com os ambientes numerados e a legenda no rodapé."
+    },
+    {
+     "src": "planta-usos.webp",
+     "t": "usos",
+     "cap": "Os ambientes pintados por natureza de uso."
+    },
+    {
+     "src": "planta-construir.webp",
+     "t": "a construir",
+     "cap": "Em azul, o que se acrescenta ao conjunto existente."
+    },
+    {
+     "src": "planta-demolir.webp",
+     "t": "a demolir",
+     "cap": "Em vermelho, o que sai para abrir as circulações e os salões."
+    },
+    {
+     "src": "planta-fluxos.webp",
+     "t": "fluxos",
+     "cap": "Os percursos pelo conjunto."
     },
     {
      "src": "planta-superior.webp",
-     "t": "pavimento superior",
-     "cap": ""
+     "t": "superior",
+     "cap": "O pavimento superior, no mesmo recorte: as coberturas em telha e, no miolo, os ambientes do nível."
     }
    ]
   },
