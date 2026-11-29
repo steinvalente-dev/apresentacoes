@@ -2403,6 +2403,26 @@
   {
    "g": "camadas",
    "tipo": "desenho",
+   "ar": 0.802,
+   "kick": "o projeto",
+   "t": "o conjunto no parque",
+   "sub": "A implantação na escala do Jockey: os acessos, como se chega e a relação com a pista de cooper e com a avenida.",
+   "items": [
+    {
+     "src": "implantacao-cor.webp",
+     "t": "implantação",
+     "cap": "Em vermelho tracejado, o percurso de quem chega a pé; em azul, o veicular — ônibus e automóvel."
+    },
+    {
+     "src": "implantacao-pb.webp",
+     "t": "só os percursos",
+     "cap": "A mesma implantação com a base esmaecida: ficam os percursos e os pontos de chegada."
+    }
+   ]
+  },
+  {
+   "g": "camadas",
+   "tipo": "desenho",
    "kick": "o projeto",
    "t": "a planta, vista a vista",
    "sub": "Seis desenhos do mesmo recorte: a planta não se move ao trocar de vista. Clique nela para ampliar — o zoom se mantém de uma vista para a outra.",

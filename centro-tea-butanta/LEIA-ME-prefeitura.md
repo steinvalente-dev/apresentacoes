@@ -81,6 +81,34 @@ Rasterizado de propósito: o `pdftocairo -svg` destes sai com **120 MB e
 428 mil paths**, porque as hachuras do CAD vêm explodidas. Se a equipe
 reexportar com hachura como padrão, o vetor passa a valer a pena.
 
+### As duas pranchas de implantação, na escala do parque
+
+`CAAB_circulacao_colorido_1.pdf` e `CAAB_circulacao_PB_1.pdf`. São **A1**
+(2384 × 1684 pt), não A3, e estão em registro perfeito uma com a outra
+(resíduo zero) — mas **vieram giradas 90° em relação a todo o resto**.
+
+O giro certo é **270° no sentido anti-horário** (= 90° horário). Medido por
+histograma de orientação de gradiente (90° de defasagem, mod 180) e o sentido
+resolvido por correlação contra a planta superior, confirmado no olho: só a
+270° o auditório, a mancha laranja e a diagonal do terreno caem onde a
+referência os tem.
+
+    pdftoppm -r 300 -png -singlefile <entrada>.pdf r300
+    # girar 270° com expand, depois recortar a 300 dpi:
+    #   x 78 … 6786   y 92 … 8458     -> 6708 x 8366
+    # reduzir para 2600 px de largura, WebP q84 -> ar 0,802
+
+O recorte tira só papel vazio: medido por densidade de linha e de coluna, com
+limiar de 2% de tinta. O `ar:0.802` no slide é obrigatório — sem ele o
+gabarito assume proporção de prancha deitada e sobra faixa.
+
+⚑ **O giro vira os rótulos junto.** "CENTRO TEA", "CHÁCARA DO JOCKEY", "ema",
+"PISTA DE CORRIDA" e os ícones de pedestre, ônibus e automóvel passam a ler
+de lado. É inerente a girar um raster. A correção limpa é a equipe reexportar
+as duas pranchas já na orientação do conjunto — do lado deles é girar o
+viewport. Enquanto isso não vem, fica assim, por decisão de que a orientação
+do desenho importa mais que a dos rótulos.
+
 ### O que as folhas NÃO trazem
 
 Nenhuma das quatro de layout tem legenda — só escala gráfica. Então **não há

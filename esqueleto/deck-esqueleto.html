@@ -1310,11 +1310,14 @@ body.em-logo .chrome.topo .secao{display:inline}
 
    A geometria é a do `sequencia.sangra`: planta à direita em altura cheia,
    faixa à esquerda com título, legenda e as pílulas. */
-.g-camadas{--pl-ar:1.458;
+/* ⚑ as medidas moram no `.wrap`, não no `.g-camadas`, porque `--pl-ar` vem
+   do deck por `style` inline e o inline só pode pousar num elemento que o
+   template escreve. Tudo que lê `--pl-w` e `--faixa` é descendente do wrap. */
+.g-camadas .wrap{position:static;max-width:none;
+  --pl-ar:1.458;
   --pl-w:min(calc(100cqh * var(--pl-ar)), 72cqw);
   --faixa:calc(100cqw - var(--pl-w));
   --faixa-util:calc(var(--faixa) - var(--gut) - clamp(10px,1.2cqw,24px))}
-.g-camadas .wrap{position:static;max-width:none}
 .g-camadas .cmp{position:absolute;inset:0;z-index:0;cursor:zoom-in}
 .g-camadas .cmp img{position:absolute;top:0;right:0;bottom:0;
   height:100%;width:var(--pl-w);object-fit:contain;object-position:right center;
@@ -5653,7 +5656,11 @@ function tpl(s){
       +   `<hr><button type="button" data-pl="ajusta" aria-label="Ajustar">`
       +     `<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5"/></svg>`
       +   `</button></div></div>`;
-    return `<div class="wrap">${k}${t}${sub}${pilha}`
+    /* `ar` = largura/altura do desenho. Sem ele, a proporção de prancha A3
+       deitada. Uma implantação em pé pede o seu, senão sobra faixa e falta
+       desenho. */
+    const med=s.ar?` style="--pl-ar:${(+s.ar).toFixed(3)}"`:'';
+    return `<div class="wrap"${med}>${k}${t}${sub}${pilha}`
       + `<div class="cmfaixa rev">${legs}${pils('vistas da planta')}</div>`
       + lupa+`</div>`;
   }
