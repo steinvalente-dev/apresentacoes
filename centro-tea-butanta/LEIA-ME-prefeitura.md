@@ -22,10 +22,34 @@ estiver lá, o `montar-indice.py` falha, porque enxerga o disco e não o git.
     python3 sistemas/montar.py centro-tea-butanta-prefeitura \
       --marca prefeitura \
       --deck centro-tea-butanta/deck-prefeitura.json \
-      --img  centro-tea-butanta/fonte
+      --img  <pasta de fonte montada>   # ver abaixo
 
-O `--img` aponta para a fonte da **peça original**, de propósito: as imagens
-são as mesmas, e duplicá-las somava 55 MB ao repositório.
+⚑ **A pasta de fonte não existe pronta no acervo.** Ela é a união de duas
+coisas:
+
+1. `centro-tea-butanta/fonte/` — as imagens da peça original, que são as
+   mesmas. Ficam só lá de propósito: duplicá-las somava 55 MB ao repositório.
+2. `planta-terreo.webp` e `planta-superior.webp` — a planta viva nova, que
+   **não entra no acervo**: é prancha definitiva de terceiro, e o repositório
+   é aberto. Elas vivem fora do git.
+
+Então, antes de montar, copie as duas coisas para uma pasta de trabalho e
+aponte o `--img` para ela.
+
+### Se as duas plantas tiverem sumido
+
+Elas se refazem dos PDFs definitivos, em `Z:\…\CAAB…\` — os arquivos
+`CAAB-LEV-Implanta__o_legenda.pdf` (térreo) e
+`CAAB-LEV-Implanta__o_legenda_superior.pdf` (superior):
+
+    pdftoppm -r 300 -png -singlefile <entrada>.pdf planta
+    # 4963 × 3509 px
+    cwebp -q 82 planta.png -o planta-terreo.webp
+
+Rasterizado de propósito: o `pdftocairo -svg` destes dois sai com **120 MB e
+428 mil paths**, porque as hachuras do CAD vêm explodidas. Se a equipe
+reexportar com hachura como padrão, o vetor passa a valer a pena e o zoom da
+planta viva fica real.
 
 ## O que muda em relação à original
 

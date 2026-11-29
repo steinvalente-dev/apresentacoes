@@ -172,6 +172,11 @@ body.esc .dado{border-color:var(--papel-25)}
 body.esc .dado .l{color:var(--papel-70)}
 .dado .n{font-size:var(--fs-body);color:var(--soft);margin-top:8px;line-height:1.5;display:block}
 body.esc .dado .n{color:var(--papel-70)}
+/* `forte` — o dado que é a SOMA dos outros. Mesma caixa, cor de acento. */
+.dado.forte{border-top-color:var(--acento)}
+.dado.forte .v{color:var(--acento);font-size:calc(var(--fs-num) * 1.12)}
+body.esc .dado.forte{border-top-color:var(--acento-claro)}
+body.esc .dado.forte .v{color:var(--acento-claro)}
 ol.lista{list-style:none;margin-top:clamp(20px,3cqh,42px);display:grid;gap:clamp(10px,1.5cqh,20px)}
 ol.lista li{display:grid;grid-template-columns:clamp(46px,4.6cqw,78px) 1fr;gap:clamp(10px,1.4cqw,22px);
   align-items:baseline;border-top:1px solid var(--hair);padding-top:clamp(9px,1.2cqh,15px)}
@@ -203,6 +208,18 @@ table.tb td.d{font-family:var(--f-display);font-weight:500;font-size:clamp(15px,
    So duas colunas, e so no gabarito `tabela`: com tres ou mais o vao nao
    existe, e em `porte` a tabela ja mora numa coluna estreita. */
 .wrap>.rev>table.tb.duasc{width:auto;min-width:min(100%,40ch);max-width:min(100%,56ch)}
+/* `par:1` no slide de tabela: a lista longa em duas colunas, cabeçalho em
+   cada uma. Só o grid — o desenho da tabela não muda. */
+.tbpar{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.6cqw,52px);
+  margin-top:clamp(16px,2.2cqh,34px);width:100%}
+/* ⚑ a tabela partida é a longa, e lista longa se mede pela ALTURA. Com o
+   `--fs-item` de sempre — clamp por `cqw` — em 2560×1080 a linha ia a 79px e
+   oito delas sozinhas passavam de 600: a tela larga piorava o estouro em vez
+   de aliviá-lo. Teto por `cqh` ao lado do `cqw`: quem manda é o menor. */
+.tbpar table.tb{margin-top:0;font-size:clamp(12.5px,min(1.08cqw,1.56cqh),19px)}
+.tbpar table.tb td{padding:clamp(5px,.82cqh,11px) 0}
+.tbpar table.tb th{padding-bottom:clamp(5px,.8cqh,10px)}
+.tbpar table.tb td+td,.tbpar table.tb th+th{padding-left:clamp(8px,1.1cqw,22px)}
 table.tb tr.hi td{color:var(--acento)}
 body.esc table.tb tr.hi td{color:var(--acento-claro)}
 /* mapa */
@@ -4586,10 +4603,17 @@ const DECK=[
          ['02','<b>segundo item.</b> O apoio do segundo.'],
          ['03','<b>terceiro item.</b> O apoio do terceiro.']]},
 
-/* ══ TABELA ══ comparação. `cols` é campo RESERVADO: exige `linhas` em seguida. */
-{g:'tabela',kick:'olho',t:'o título da tabela',
+/* ══ TABELA ══ comparação. `cols` é campo RESERVADO: exige `linhas` em seguida.
+   `par:1` parte a lista em DUAS colunas, com o cabeçalho repetido — use
+   quando passar de ~8 linhas, senão o slide transborda e o validar barra.
+   `dados` é opcional e entra ABAIXO da tabela: é onde mora o total, quando a
+   lista é longa demais para que a soma caiba numa linha a mais. O quarto
+   campo do dado é `forte`: o número que é a SOMA dos outros, em acento. */
+{g:'tabela',kick:'olho',t:'o título da tabela',par:1,
   cols:['','coluna a','coluna b'],
-  linhas:[['linha 1','—','—'],['linha 2','—','—']]},
+  linhas:[['linha 1','—','—'],['linha 2','—','—']],
+  dados:[['1.240 m²','a parcela','A memória de cálculo, no ponteiro.'],
+         ['2.480 m²','o total',  'O fecho da conta.', 1]]},
 
 /* ══ DUO ══ duas imagens lado a lado. Sem `ar` a coluna estica e corta o desenho. */
 {g:'duo',kick:'olho',t:'duas imagens',
@@ -4736,8 +4760,12 @@ function tpl(s){
   /* o texto de apoio do dado não fica na tela: o slide mostra número e
      rótulo, e a memória de cálculo abre no ponteiro. Menos coisa competindo
      pela atenção, e o argumento continua a um gesto de distância. */
-  const dad=s.dados?`<div class="dados rev">`+s.dados.map(([v,l,n],j)=>
-    `<div class="dado${n?' tem':''}"${n?` tabindex="0" data-dn="${j}"`:''}>`
+  /* ⚑ 29/11/2026: quarto campo do dado — `forte`. O número que FECHA a conta
+     não pode ter o mesmo peso das parcelas que o compõem. Cor de acento e um
+     corpo pouco maior, na mesma caixa: quem lê de longe acha o total antes de
+     ler os rótulos. Sem o campo, nada muda. */
+  const dad=s.dados?`<div class="dados rev">`+s.dados.map(([v,l,n,ft],j)=>
+    `<div class="dado${n?' tem':''}${ft?' forte':''}"${n?` tabindex="0" data-dn="${j}"`:''}>`
     +`<span class="v">${RS(v)}</span><span class="l">${l}</span>`
     +(n?`<span class="n">${n}</span>`:'')+`</div>`).join('')+`</div>`:'';
   /* pilula da abertura: markup identico ao do capa-morph_R6, inclusive a
@@ -5450,15 +5478,30 @@ function tpl(s){
           + (s.tulha.nota?`<p class="gnota">${s.tulha.nota}</p>`:'')
           + `</aside>` : '');
   }
-  const tab=s.cols?`<div class="rev"><table class="tb${s.cols.length===2?' duasc':''}"><thead><tr>${s.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>`+
-    /* ⚑ `hi` e `fora` aceitam UM indice ou uma LISTA. 10/11/2026: a tabela de
-       compatibilizacao do CAAB tem DUAS linhas fora da base de comparacao —
-       circulacao e area total —, e com um indice so a segunda voltava a ser
-       lida como parte da soma. Passar um numero continua funcionando. */
-    s.linhas.map((r,i)=>{
-      const dentro=(v)=>Array.isArray(v)?v.indexOf(i)>=0:v===i;
+  /* ⚑ `hi` e `fora` aceitam UM indice ou uma LISTA. 10/11/2026: a tabela de
+     compatibilizacao do CAAB tem DUAS linhas fora da base de comparacao —
+     circulacao e area total —, e com um indice so a segunda voltava a ser
+     lida como parte da soma. Passar um numero continua funcionando.
+     `off` existe por causa do `par` abaixo: na segunda metade o indice da
+     linha na tela nao e' mais o indice dela no `linhas`, e sem corrigir isso
+     o `hi` grifava a linha errada. */
+  const corpoTab=(linhas,off)=>linhas.map((r,i)=>{
+      const k=i+off;
+      const dentro=(v)=>Array.isArray(v)?v.indexOf(k)>=0:v===k;
       return `<tr class="${dentro(s.hi)?'hi':''}${dentro(s.fora)?' fora':''}">`+r.map((c,j)=>`<td class="${j>0&&r.length>2?'':(j===r.length-1?'d':'')}">${c}</td>`).join('')+`</tr>`;
-    }).join('')+`</tbody></table></div>`:'';
+    }).join('');
+  const umaTab=(linhas,off)=>`<table class="tb${s.cols.length===2?' duasc':''}">`
+    +`<thead><tr>${s.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead>`
+    +`<tbody>${corpoTab(linhas,off)}</tbody></table>`;
+  /* ⚑ `par:1` — a lista longa se parte em DUAS colunas, com o cabeçalho
+     repetido. 29/11/2026: as dezesseis frentes do orçamento do CAAB numa
+     coluna só estouravam +797px em 1920×1080, e o validador barrou. Metade
+     de cada lado cabe, e dezesseis linhas se leem melhor em dois blocos de
+     oito do que numa escada única. A primeira metade fica à esquerda. */
+  const meio=s.par?Math.ceil(s.linhas.length/2):0;
+  const tab=!s.cols?'':(s.par
+    ? `<div class="rev tbpar">${umaTab(s.linhas.slice(0,meio),0)}${umaTab(s.linhas.slice(meio),meio)}</div>`
+    : `<div class="rev">${umaTab(s.linhas,0)}</div>`);
   if(s.g==='porte'){
     const f2=s.fecho?`<p class="sub rev" style="max-width:44ch">${s.fecho}</p>`:'';
     const nota=(n)=>notaHTML(n);
@@ -5476,7 +5519,12 @@ function tpl(s){
   if(s.g==='tabela'){
     const f=s.fecho?`<p class="sub rev" style="max-width:56ch">${s.fecho}</p>`:'';
     const nt=s.nota?notaHTML(s.nota).replace('class="notaN"','class="notaN rev"'):'';
-    return `<div class="wrap">${k}${t}${sub}${tab}${f}${nt}${prem}</div>`;
+    /* ⚑ 29/11/2026: a tabela aceita `dados`, e eles entram DEPOIS dela. Nasce
+       do orçamento do CAAB, onde as dezesseis frentes pedem a leitura miúda e
+       o total pede corpo de número — a soma fechando a lista, não disputando
+       o alto do slide com o título. Aditivo: sem `dados`, `dad` é '' e toda
+       tabela já publicada sai byte a byte igual. */
+    return `<div class="wrap">${k}${t}${sub}${tab}${dad}${f}${nt}${prem}</div>`;
   }
   if(s.g==='plug'){
     /* mapa-resumo: as âncoras em pílula, cada uma com as oportunidades que
