@@ -257,6 +257,15 @@ def coleta_imagens(deck, capa_imgs, div_imgs):
                 for p in it.get('pilha') or []:
                     if isinstance(p, dict) and 'src' in p:
                         add(p, 'src', perfil)
+        # ⚑ `pontos` NO NIVEL DO SLIDE: o gabarito `camadas` nao tem quadros,
+        #   entao os pontos de midia nascem direto no slide, nao dentro de um
+        #   `item`. Mesmo 404 mudo do bloco acima — custou uma rodada em
+        #   29/11/2026, com as 25 referencias da planta viva apontando para
+        #   nome que nao existia. Mesmo perfil `cheia`: a lupa abre inteira.
+        for pt in s.get('pontos') or []:
+            if isinstance(pt, dict):
+                for j in range(len(pt.get('imgs') or [])):
+                    add(pt['imgs'], j, 'cheia')
         for r in s.get('res') or []:
             if isinstance(r, dict) and 'src' in r:
                 add(r, 'src', perfil)
