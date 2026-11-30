@@ -3154,6 +3154,56 @@
   {
    "g": "tabela",
    "kick": "orçamento preliminar",
+   "t": "a natureza do que se gasta",
+   "sub": "Para onde vai cada real da obra, por natureza de serviço.",
+   "cols": [
+    "natureza do serviço",
+    "total (R$)",
+    "%"
+   ],
+   "linhas": [
+    [
+     "Construção nova",
+     "36.204.035",
+     "48,5"
+    ],
+    [
+     "Restauro",
+     "20.147.161",
+     "27,0"
+    ],
+    [
+     "Adequação ao uso",
+     "10.208.993",
+     "13,7"
+    ],
+    [
+     "Geral (canteiro, projetos e administração)",
+     "8.128.645",
+     "10,9"
+    ]
+   ],
+   "hi": [
+    1
+   ],
+   "dados": [
+    [
+     "R$ 21,8 mi",
+     "recuperação e patrimônio",
+     "Recuperação da cobertura, das fachadas e das esquadrias, R$ 20.147.161, mais a educação patrimonial, R$ 1.643.191. Os projetos, aprovações e ensaios associados somam outros R$ 783.582."
+    ],
+    [
+     "R$ 74,7 mi",
+     "total estimado",
+     "R$ 74.688.834. Estimativa preliminar, em revisão.",
+     1
+    ]
+   ],
+   "fecho": "Quase um terço do orçamento é recuperação do conjunto tombado — a maior parte na cobertura, que é o elemento em pior estado."
+  },
+  {
+   "g": "tabela",
+   "kick": "orçamento preliminar",
    "t": "quanto custa a obra",
    "sub": "Estimativa preliminar por frente de serviço. Preços CPOS, SINAPI e ORSE; data-base set/nov 2026.",
    "cols": [
@@ -3164,83 +3214,83 @@
    "linhas": [
     [
      "Gestão da obra",
-     "541.449",
-     "0,8"
+     "559.262",
+     "0,7"
     ],
     [
      "Instalações da obra",
-     "1.032.679",
-     "1,4"
+     "1.707.705",
+     "2,3"
     ],
     [
      "Demolições, remoções e manejo arbóreo",
-     "3.046.682",
-     "4,2"
+     "1.499.144",
+     "2,0"
     ],
     [
      "Recuperação da cobertura",
-     "8.708.271",
-     "12,1"
+     "15.564.991",
+     "20,8"
     ],
     [
      "Recuperação das fachadas",
-     "2.609.387",
-     "3,6"
+     "3.670.278",
+     "4,9"
     ],
     [
      "Recuperação das esquadrias",
      "911.892",
-     "1,3"
+     "1,2"
     ],
     [
      "Ambientes internos não tombados",
-     "6.441.995",
-     "8,9"
+     "5.269.497",
+     "7,1"
     ],
     [
      "Infraestrutura, drenagem e fundações",
      "473.813",
-     "0,7"
+     "0,6"
     ],
     [
      "Construção nova e adaptações",
-     "14.376.374",
-     "20,0"
+     "11.157.598",
+     "14,9"
     ],
     [
      "Instalações prediais",
      "4.208.313",
-     "5,8"
+     "5,6"
     ],
     [
      "Acessibilidade",
      "257.371",
-     "0,4"
+     "0,3"
     ],
     [
      "Área externa e paisagismo",
      "1.855.829",
-     "2,6"
+     "2,5"
     ],
     [
      "Programa TEA — ambientação e equipamentos",
      "3.434.906",
-     "4,8"
+     "4,6"
     ],
     [
      "Projetos, aprovações e ensaios",
      "783.582",
-     "1,1"
+     "1,0"
     ],
     [
      "Educação patrimonial e divulgação",
      "1.643.191",
-     "2,3"
+     "2,2"
     ],
     [
      "Auditório novo",
-     "21.688.643",
-     "30,1"
+     "21.691.464",
+     "29,0"
     ]
    ],
    "hi": [
@@ -3250,23 +3300,23 @@
    ],
    "dados": [
     [
-     "R$ 54,1 mi",
+     "R$ 56,2 mi",
      "custo direto",
-     "Soma das dezesseis frentes antes do BDI: R$ 54.146.147."
+     "Soma das dezesseis frentes antes do BDI: R$ 56.157.018."
     ],
     [
-     "R$ 17,9 mi",
+     "R$ 18,5 mi",
      "BDI · 33%",
-     "Benefícios e despesas indiretas, R$ 17.868.229. A aba de premissas da planilha registra 22,12%, valor médio do Acórdão TCU 2622/2013 para edificações — o percentual ainda será fechado com a Secretaria."
+     "Benefícios e despesas indiretas, R$ 18.531.816. A aba de premissas da planilha registra 22,12%, valor médio do Acórdão TCU 2622/2013 para edificações — o percentual ainda será fechado com a Secretaria."
     ],
     [
-     "R$ 72,0 mi",
+     "R$ 74,7 mi",
      "total estimado",
-     "R$ 72.014.376. Estimativa preliminar: quantitativos e BDI em revisão pela equipe técnica.",
+     "R$ 74.688.834. Estimativa preliminar: quantitativos e BDI em revisão pela equipe técnica.",
      1
     ]
    ],
-   "fecho": "Auditório novo, construção nova e cobertura respondem por 62% do total. Quantitativos e BDI em revisão.",
+   "fecho": "Auditório, cobertura e construção nova respondem por 65% do total.",
    "par": 1
   },
   {
