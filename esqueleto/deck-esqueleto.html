@@ -1410,6 +1410,32 @@ body.em-logo .chrome.topo .secao{display:inline}
 .g-camadas .pt:hover{transform:translate(-50%,-50%) scale(1.12)}
 .g-camadas .pt i{position:absolute;inset:0;border-radius:50%;
   box-shadow:inset 0 0 0 2px var(--papel-60)}
+
+/* ══ ZOOMS ══ o retângulo que abre o recorte em alta ═══════════════════════
+   29/11/2026. A planta foi desenhada numa escala maior do que a tela
+   comporta: raio de manobra, cotas, detalhe construtivo não se discutem
+   nela. A equipe recortou essas regiões em alta, e aqui elas voltam ANCORADAS
+   no lugar de onde saíram — retângulo sobre a planta, não lista ao lado.
+   Onde cada uma mora foi medido por SIFT contra a própria planta: giro zero
+   nas quatro, e a proporção de cada caixa fechou com a da imagem na terceira
+   casa. O casamento por template, tentado antes, dava respostas diferentes a
+   cada rodada — os recortes vêm de outra prancha, com outra espessura de
+   traço, e só um método invariante a escala resolve. */
+.g-camadas .seqzm{position:absolute;inset:0;z-index:5;pointer-events:none}
+.g-camadas .zm{position:absolute;cursor:zoom-in;pointer-events:auto;
+  border:0;padding:0;background:color-mix(in srgb,var(--primaria) 10%,transparent);
+  box-shadow:inset 0 0 0 2px var(--primaria);border-radius:3px;
+  opacity:0;visibility:hidden;transition:opacity .4s ease,background .2s ease;
+  left:calc(100cqw - var(--pl-wr) + var(--zx) * var(--pl-wr));
+  top:calc(var(--pl-t) + var(--zy) * var(--pl-h));
+  width:calc(var(--zw) * var(--pl-wr));height:calc(var(--zh) * var(--pl-h))}
+.g-camadas.zooms .zm{opacity:1;visibility:visible}
+.g-camadas .zm:hover{background:color-mix(in srgb,var(--primaria) 24%,transparent)}
+.g-camadas .zm b{position:absolute;left:0;top:0;transform:translateY(-104%);
+  white-space:nowrap;font-family:var(--f-corpo);font-weight:600;
+  font-size:clamp(9px,.76cqw,13px);letter-spacing:.04em;
+  background:var(--primaria);color:var(--papel);
+  padding:.2em .5em;border-radius:3px}
 /* ⚑ ALTURA DO CONTEUDO, ancorada no PE. Com `top` e `bottom` fixos a
    caixa tinha sempre a mesma altura e sobrava vazio embaixo quando o tema
    era curto — o Michel viu isso no iPad em retrato. Agora ela cresce do
@@ -5666,7 +5692,7 @@ function tpl(s){
           + ` src="${IMG[x.src]||x.src}" alt="${(x.t||'').replace(/"/g,'&quot;')}"`
           + ` onerror="this.dataset.err=1">`).join('')
       + `</div>`;
-    const pts=s.pontos||[];
+    const pts=s.pontos||[], zms=s.zooms||[];
     const pils=(n,comPts)=>`<div class="temas" role="group" aria-label="${n}">`
       + it.map((x,i)=>`<button type="button" data-cm="${i}"`
           + ` aria-pressed="${i?'false':'true'}">${x.t||('vista '+(i+1))}</button>`).join('')
@@ -5674,6 +5700,8 @@ function tpl(s){
          existe no slide. Dentro da lupa não há pontos para acender. */
       + ((comPts&&pts.length)?`<button type="button" data-cmpt="1" aria-pressed="false">`
           + `${s.ptRot||'pontos de mídia'}</button>`:'')
+      + ((comPts&&zms.length)?`<button type="button" data-cmzm="1" aria-pressed="false">`
+          + `${s.zmRot||'zoom'}</button>`:'')
       + `</div>`;
     const legs=it.some(x=>x.cap)
       ? `<div class="cmleg">`+it.map((x,i)=>
@@ -5729,9 +5757,33 @@ function tpl(s){
         +   `<button type="button" data-pl="ajusta" aria-label="Ajustar">`
         +     `<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5"/></svg>`
         +   `</button></div></div>`).join('');
-    return `<div class="wrap"${med}>${k}${t}${sub}${pilha}${bolas}`
+    /* ⚑ o retângulo do zoom NÃO é um ponto: ele tem área, e a área é a
+       informação — mostra ANTES do clique o quanto se vai aproximar. */
+    const caixas=zms.length?`<div class="seqzm">`+zms.map((q,n)=>
+        `<button type="button" class="zm" data-pt="z${n}"`
+        + ` style="--zx:${+q.x};--zy:${+q.y};--zw:${+q.w};--zh:${+q.h}"`
+        + ` aria-label="${(q.t||'ampliar').replace(/"/g,'&quot;')}">`
+        + (q.t?`<b>${RS(q.t)}</b>`:'')+`</button>`).join('')+`</div>`:'';
+    const lupasZm=zms.map((q,n)=>
+        `<div class="ptlupa" data-pt="z${n}" data-camadas="1"><div class="plh">`
+        + `<img decoding="async" src="${IMG[q.src]||q.src}"`
+        +   ` data-t="${(q.t||'').replace(/"/g,'&quot;')}"`
+        +   ` data-cap="${(q.cap||'').replace(/"/g,'&quot;')}"`
+        +   ` alt="${(q.t||'').replace(/"/g,'&quot;')}"></div>`
+        + `<div class="plcap"></div>`
+        + `<button type="button" class="plfecha" data-pl="fecha" aria-label="Fechar">&#10005;</button>`
+        + `<div class="plbar">`
+        +   `<button type="button" data-pl="menos" aria-label="Afastar">`
+        +     `<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>`
+        +   `<b></b>`
+        +   `<button type="button" data-pl="mais" aria-label="Aproximar">`
+        +     `<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>`
+        +   `<hr><button type="button" data-pl="ajusta" aria-label="Ajustar">`
+        +     `<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5"/></svg>`
+        +   `</button></div></div>`).join('');
+    return `<div class="wrap"${med}>${k}${t}${sub}${pilha}${bolas}${caixas}`
       + `<div class="cmfaixa rev">${legs}${pils('vistas da planta',1)}</div>`
-      + lupa+lupasPt+`</div>`;
+      + lupa+lupasPt+lupasZm+`</div>`;
   }
   if(s.g==='tabela'){
     const f=s.fecho?`<p class="sub rev" style="max-width:56ch">${s.fecho}</p>`:'';
@@ -8153,11 +8205,13 @@ window.MSModelo=(function(){
             troca(bt.closest('.slide'),bt.dataset.cm); return; }
     /* o interruptor dos pontos: acende todos de uma vez, sobre a vista que
        estiver na tela. Independente das pílulas de vista, de propósito. */
-    var ip=e.target.closest('.g-camadas .temas button[data-cmpt]');
+    var ip=e.target.closest('.g-camadas .temas button[data-cmpt],'
+                           +'.g-camadas .temas button[data-cmzm]');
     if(ip){ e.preventDefault(); e.stopPropagation();
             var sl=ip.closest('.slide');
-            var liga=!sl.classList.contains('pontos');
-            sl.classList.toggle('pontos',liga);
+            var cls=ip.hasAttribute('data-cmzm')?'zooms':'pontos';
+            var liga=!sl.classList.contains(cls);
+            sl.classList.toggle(cls,liga);
             ip.setAttribute('aria-pressed',String(liga));
             return; }
     /* a planta abre a lupa pelo handler geral de `[data-pt]`; aqui só

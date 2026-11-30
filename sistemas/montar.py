@@ -266,6 +266,13 @@ def coleta_imagens(deck, capa_imgs, div_imgs):
             if isinstance(pt, dict):
                 for j in range(len(pt.get('imgs') or [])):
                     add(pt['imgs'], j, 'cheia')
+        # ⚑ `zooms` do `camadas`: o recorte em alta que o retangulo abre. Perfil
+        #   `desenho` — SEM redução —, porque a razao de existir desta imagem e'
+        #   o detalhe: cota, raio de manobra, detalhe construtivo. Reduzir aqui
+        #   seria desfazer o que a equipe recortou.
+        for zm in s.get('zooms') or []:
+            if isinstance(zm, dict) and 'src' in zm:
+                add(zm, 'src', 'desenho')
         for r in s.get('res') or []:
             if isinstance(r, dict) and 'src' in r:
                 add(r, 'src', perfil)

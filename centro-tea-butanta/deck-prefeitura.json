@@ -2425,7 +2425,7 @@
    "tipo": "desenho",
    "kick": "o projeto",
    "t": "a planta, vista a vista",
-   "sub": "Seis desenhos do mesmo recorte: a planta não se move ao trocar de vista. Clique nela para ampliar — o zoom se mantém de uma vista para a outra. A última pílula acende os pontos de mídia.",
+   "sub": "Seis desenhos do mesmo recorte: a planta não se move ao trocar de vista. Clique nela para ampliar — o zoom se mantém de uma vista para a outra. As duas últimas pílulas acendem os pontos de mídia e os recortes em alta.",
    "items": [
     {
      "src": "planta-terreo.webp",
@@ -2665,7 +2665,46 @@
      "cap": "O mesmo salão em dois usos — convenção com auditório montado e concerto — sob o madeiramento original."
     }
    ],
-   "ptRot": "pontos de mídia"
+   "ptRot": "pontos de mídia",
+   "zmRot": "zoom",
+   "zooms": [
+    {
+     "x": 0.322,
+     "y": 0.48,
+     "w": 0.153,
+     "h": 0.381,
+     "t": "o acesso e a recepção",
+     "src": "zoom-acesso-recepcao.webp",
+     "cap": "Portão de controle, recepção, área de espera coberta e a baia das vans, com o raio de manobra até o retorno."
+    },
+    {
+     "x": 0.372,
+     "y": 0.389,
+     "w": 0.124,
+     "h": 0.181,
+     "t": "o acesso ao polo cultural",
+     "src": "zoom-polo-cultural.webp",
+     "cap": "O controle de acesso entre o Centro TEA e o polo cultural, com os sanitários."
+    },
+    {
+     "x": 0.658,
+     "y": 0.435,
+     "w": 0.153,
+     "h": 0.351,
+     "t": "o foyer e o auditório",
+     "src": "zoom-foyer-auditorio.webp",
+     "cap": "Bilheteria, foyer e os dois acessos do auditório, com a saída de emergência."
+    },
+    {
+     "x": 0.082,
+     "y": 0.113,
+     "w": 0.124,
+     "h": 0.181,
+     "t": "a cobertura de passagem",
+     "src": "zoom-cobertura-passagem.webp",
+     "cap": "A passagem coberta entre pavilhões, com o piso drenante acessível."
+    }
+   ]
   },
   {
    "g": "sequencia",
