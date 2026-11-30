@@ -3152,13 +3152,6 @@
    ]
   },
   {
-   "g": "frase",
-   "esc": 1,
-   "trama": 1,
-   "kick": "o fecho",
-   "t": "o projeto é a união<br>do acolhimento ao autista<br>e do patrimônio cultural vivo"
-  },
-  {
    "g": "tabela",
    "kick": "orçamento preliminar",
    "t": "quanto custa a obra",
@@ -3275,6 +3268,13 @@
    ],
    "fecho": "Auditório novo, construção nova e cobertura respondem por 62% do total. Quantitativos e BDI em revisão.",
    "par": 1
+  },
+  {
+   "g": "frase",
+   "esc": 1,
+   "trama": 1,
+   "kick": "o fecho",
+   "t": "o projeto é a união<br>do acolhimento ao autista<br>e do patrimônio cultural vivo"
   }
  ]
 }
