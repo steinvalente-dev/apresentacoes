@@ -2509,20 +2509,6 @@
      "cap": "O caso mais próximo do nosso: galpões históricos em tijolo e uma praça coberta por estrutura metálica leve entre eles."
     },
     {
-     "x": 0.2404,
-     "y": 0.4082,
-     "t": "o salão aberto",
-     "imgs": [
-      "ref-salao-01.jpg",
-      "ref-salao-02.jpg"
-     ],
-     "legs": [
-      "O vão inteiro, de ponta a ponta, com o telhado aparente.",
-      "A mesma nave em contraluz — a estrutura de madeira e as vergas das portas."
-     ],
-     "cap": "O que a demolição das paredes internas devolve: o vão corrido sob a estrutura de madeira original."
-    },
-    {
      "x": 0.6003,
      "y": 0.4082,
      "t": "o salão aberto",
