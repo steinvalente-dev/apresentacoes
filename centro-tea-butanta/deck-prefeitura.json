@@ -3154,32 +3154,32 @@
   {
    "g": "tabela",
    "kick": "orçamento preliminar",
-   "t": "a natureza do que se gasta",
-   "sub": "Para onde vai cada real da obra, por natureza de serviço.",
+   "t": "planilha resumo",
+   "sub": "As quatro naturezas de serviço em custo direto, com o BDI apartado.",
    "cols": [
     "natureza do serviço",
-    "total (R$)",
+    "custo direto (R$)",
     "%"
    ],
    "linhas": [
     [
      "Construção nova",
-     "36.204.035",
+     "27.221.079",
      "48,5"
     ],
     [
      "Restauro",
-     "20.147.161",
+     "15.148.241",
      "27,0"
     ],
     [
      "Adequação ao uso",
-     "10.208.993",
+     "7.675.935",
      "13,7"
     ],
     [
      "Geral (canteiro, projetos e administração)",
-     "8.128.645",
+     "6.111.763",
      "10,9"
     ]
    ],
@@ -3188,18 +3188,23 @@
    ],
    "dados": [
     [
-     "R$ 21,8 mi",
-     "recuperação e patrimônio",
-     "Recuperação da cobertura, das fachadas e das esquadrias, R$ 20.147.161, mais a educação patrimonial, R$ 1.643.191. Os projetos, aprovações e ensaios associados somam outros R$ 783.582."
+     "R$ 56,2 mi",
+     "custo direto",
+     "Soma das quatro naturezas, sem BDI: R$ 56.157.018."
     ],
     [
-     "R$ 74,7 mi",
-     "total estimado",
-     "R$ 74.688.834. Estimativa preliminar, em revisão.",
+     "R$ 14,0 mi",
+     "BDI · 25%",
+     "R$ 14.039.254. Benefícios e despesas indiretas, aplicados uniformemente sobre o custo direto. A versão anterior da planilha usava 33%; a aba de premissas registra 22,12% como valor médio do Acórdão TCU 2622/2013 para construção de edifícios."
+    ],
+    [
+     "R$ 70,2 mi",
+     "total com BDI",
+     "R$ 70.196.273. Estimativa preliminar, em revisão.",
      1
     ]
    ],
-   "fecho": "Quase um terço do orçamento é recuperação do conjunto tombado — a maior parte na cobertura, que é o elemento em pior estado."
+   "fecho": "Restauro e educação patrimonial somam R$ 16.383.723 em custo direto — 29,2% da obra."
   },
   {
    "g": "tabela",
@@ -3214,82 +3219,82 @@
    "linhas": [
     [
      "Gestão da obra",
-     "559.262",
+     "525.622",
      "0,7"
     ],
     [
      "Instalações da obra",
-     "1.707.705",
+     "1.604.986",
      "2,3"
     ],
     [
      "Demolições, remoções e manejo arbóreo",
-     "1.499.144",
+     "1.408.970",
      "2,0"
     ],
     [
      "Recuperação da cobertura",
-     "15.564.991",
+     "14.628.751",
      "20,8"
     ],
     [
      "Recuperação das fachadas",
-     "3.670.278",
+     "3.449.510",
      "4,9"
     ],
     [
      "Recuperação das esquadrias",
-     "911.892",
+     "857.041",
      "1,2"
     ],
     [
      "Ambientes internos não tombados",
-     "5.269.497",
+     "4.952.534",
      "7,1"
     ],
     [
      "Infraestrutura, drenagem e fundações",
-     "473.813",
+     "445.313",
      "0,6"
     ],
     [
      "Construção nova e adaptações",
-     "11.157.598",
+     "10.486.464",
      "14,9"
     ],
     [
      "Instalações prediais",
-     "4.208.313",
+     "3.955.181",
      "5,6"
     ],
     [
      "Acessibilidade",
-     "257.371",
+     "241.890",
      "0,3"
     ],
     [
      "Área externa e paisagismo",
-     "1.855.829",
+     "1.744.200",
      "2,5"
     ],
     [
      "Programa TEA — ambientação e equipamentos",
-     "3.434.906",
+     "3.228.295",
      "4,6"
     ],
     [
      "Projetos, aprovações e ensaios",
-     "783.582",
+     "736.449",
      "1,0"
     ],
     [
      "Educação patrimonial e divulgação",
-     "1.643.191",
+     "1.544.352",
      "2,2"
     ],
     [
      "Auditório novo",
-     "21.691.464",
+     "20.386.715",
      "29,0"
     ]
    ],
@@ -3305,14 +3310,14 @@
      "Soma das dezesseis frentes antes do BDI: R$ 56.157.018."
     ],
     [
-     "R$ 18,5 mi",
-     "BDI · 33%",
-     "Benefícios e despesas indiretas, R$ 18.531.816. A aba de premissas da planilha registra 22,12%, valor médio do Acórdão TCU 2622/2013 para edificações — o percentual ainda será fechado com a Secretaria."
+     "R$ 14,0 mi",
+     "BDI · 25%",
+     "R$ 14.039.254. Benefícios e despesas indiretas, aplicados uniformemente sobre o custo direto. A versão anterior da planilha usava 33%; a aba de premissas registra 22,12% como valor médio do Acórdão TCU 2622/2013 para construção de edifícios."
     ],
     [
-     "R$ 74,7 mi",
-     "total estimado",
-     "R$ 74.688.834. Estimativa preliminar: quantitativos e BDI em revisão pela equipe técnica.",
+     "R$ 70,2 mi",
+     "total com BDI",
+     "R$ 70.196.273. Estimativa preliminar: quantitativos em revisão pela equipe técnica.",
      1
     ]
    ],
