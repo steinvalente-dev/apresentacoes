@@ -531,6 +531,14 @@
    "ver": "modulos/capa-morph-sarasa.html"
   },
   {
+   "aba": "marca",
+   "grupo": "Sarasá",
+   "nome": "capa morph · prefeitura",
+   "desc": "A abertura da versão prefeitura do CAAB: mesmo carrossel morph em campo Vinho, com quatro fotos do próprio conjunto — pátio entre os galpões, rua interna, as baias e o pátio gramado restaurado. Existe porque sem um módulo da marca a capa caía no da michel stein_ e desfilava o portfólio numa peça assinada pela SMPED",
+   "arq": "modulos/capa-morph-prefeitura.html",
+   "ver": "modulos/capa-morph-prefeitura.html"
+  },
+  {
    "aba": "deck",
    "grupo": "as peças de montar",
    "nome": "mapa de atuação ⚑ Sarasá",
@@ -714,5 +722,5 @@
   "sistemas",
   "superado"
  ],
- "gerado": "2026-11-30T00:03:02+00:00"
+ "gerado": "2026-11-30T00:13:21+00:00"
 }
