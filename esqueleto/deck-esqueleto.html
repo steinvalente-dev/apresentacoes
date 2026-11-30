@@ -1093,23 +1093,23 @@ body.em-logo .chrome.topo .secao{display:inline}
 
    A previa NAO captura ponteiro: quem recebe o clique e sempre a bolinha. */
 @media (any-hover:hover) and (any-pointer:fine){
-  .g-sequencia .ptprev{position:absolute;z-index:6;pointer-events:none;
+  .g-sequencia .ptprev,.g-camadas .ptprev{position:absolute;z-index:6;pointer-events:none;
     width:clamp(142px,12.5cqw,224px);background:var(--papel);
     border-radius:10px;overflow:hidden;box-shadow:0 12px 34px var(--tinta-45);
     left:var(--prx);top:var(--pry);opacity:0;
     transform:translateY(5px) scale(.97);
     transition:opacity .16s ease,transform .16s ease}
-  .g-sequencia .ptprev.on{opacity:1;transform:translateY(0) scale(1)}
-  .g-sequencia .ptprev .pvf{position:relative;aspect-ratio:4 / 3;
+  .g-sequencia .ptprev.on,.g-camadas .ptprev.on{opacity:1;transform:translateY(0) scale(1)}
+  .g-sequencia .ptprev .pvf,.g-camadas .ptprev .pvf{position:relative;aspect-ratio:4 / 3;
     background:var(--tinta-15)}
-  .g-sequencia .ptprev .pvf img{position:absolute;inset:0;width:100%;
+  .g-sequencia .ptprev .pvf img,.g-camadas .ptprev .pvf img{position:absolute;inset:0;width:100%;
     height:100%;object-fit:cover;opacity:0;transition:opacity .4s ease}
-  .g-sequencia .ptprev .pvf img.on{opacity:1}
-  .g-sequencia .ptprev .pvn{position:absolute;right:6px;bottom:6px;
+  .g-sequencia .ptprev .pvf img.on,.g-camadas .ptprev .pvf img.on{opacity:1}
+  .g-sequencia .ptprev .pvn,.g-camadas .ptprev .pvn{position:absolute;right:6px;bottom:6px;
     font-family:var(--f-mono);font-size:clamp(9px,.62cqw,12px);
     letter-spacing:.08em;color:var(--papel);background:var(--tinta-80);
     border-radius:999px;padding:2px 7px;font-variant-numeric:tabular-nums}
-  .g-sequencia .ptprev b{display:block;font-family:var(--f-display);
+  .g-sequencia .ptprev b,.g-camadas .ptprev b{display:block;font-family:var(--f-display);
     font-style:italic;font-weight:500;color:var(--tinta);
     font-size:clamp(11px,.82cqw,16px);line-height:1.25;
     padding:7px 10px 9px}
@@ -1366,12 +1366,25 @@ body.em-logo .chrome.topo .secao{display:inline}
 /* ⚑ e o título e a legenda da lupa INVERTEM. Os da casa são creme sobre um
    escurecimento, porque a lupa comum amplia FOTO. Esta amplia papel branco:
    creme sobre branco é texto que não existe. */
-.g-camadas .ptlupa .pltit{color:var(--tinta);
-  background:linear-gradient(to bottom,
-    color-mix(in srgb,var(--papel) 92%,transparent),transparent)}
-.g-camadas .ptlupa .plcap{display:none}
-.g-camadas .ptlupa .pltit span{display:block;max-width:58ch;margin:.55em auto 0;
-  font-size:clamp(11px,.95cqw,17px);line-height:1.4;color:var(--acento)}
+/* ⚑ SEM CORTINA NO ALTO DA LUPA. A primeira versão pôs um gradiente claro
+   atrás do título, como a casa faz sobre foto. Sobre PLANTA ele vira véu:
+   escondia o desenho justamente onde o olho entra. 29/11, pedido do Michel.
+   O grifo vai no TEXTO — faixa sólida, como o grifado dos slides —, então
+   ele se lê tanto sobre papel branco quanto sobre fotografia escura, e o
+   que não é texto fica limpo. Título em vinho sólido, apoio em papel: a
+   hierarquia sai da cor, não do tamanho. */
+.g-camadas .ptlupa .pltit{background:none;
+  padding-top:clamp(16px,2.6cqh,34px);padding-bottom:clamp(12px,1.8cqh,24px)}
+.g-camadas .ptlupa .pltit b{display:inline;background:var(--primaria);
+  color:var(--papel);padding:.14em .44em;border-radius:3px;line-height:1.55;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.g-camadas .ptlupa .pltit span{display:inline;background:var(--papel);
+  color:var(--tinta);padding:.18em .46em;border-radius:3px;line-height:1.75;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  font-size:clamp(11px,.95cqw,17px)}
+/* a legenda de rodapé só sai na lupa das VISTAS, onde o título já diz tudo e
+   embaixo moram as pílulas e a barra. Na lupa dos pontos ela continua. */
+.g-camadas .ptlupa[data-camadas] .plcap{display:none}
 
 /* ══ PONTOS DE MÍDIA SOBRE A PLANTA ═══════════════════════════════════════
    29/11/2026. Os pontos nasceram na sequência construtiva, sobre o croqui, e
@@ -8123,8 +8136,10 @@ window.MSModelo=(function(){
       /* ⚑ título E legenda no TOPO, juntos. No rodapé da lupa de camadas já
          moram as pílulas e a barra de zoom; a legenda da casa, que é de
          rodapé, entrava por baixo das duas. */
+      /* `<br>` entre os dois: as duas faixas são INLINE, para o grifo abraçar
+         só o texto, e sem a quebra o apoio emendaria na mesma linha. */
       if(im&&t) t.innerHTML=(im.dataset.t?'<b>'+im.dataset.t+'</b>':'')
-                           +(im.dataset.cap?'<span>'+im.dataset.cap+'</span>':'');
+                           +(im.dataset.cap?'<br><span>'+im.dataset.cap+'</span>':'');
       if(c) c.innerHTML='';
       /* o zoom é do QUADRO, não da imagem: a vista nova entra na mesma
          ampliação e no mesmo ponto. É o que torna a comparação possível. */
@@ -8318,14 +8333,14 @@ window.MSModelo=(function(){
     function doMouse(e){ return !e.pointerType || e.pointerType==='mouse'; }
     addEventListener(ENTRA,function(e){
       if(!doMouse(e)) return;
-      var bt=e.target.closest && e.target.closest('.g-sequencia .pt');
+      var bt=e.target.closest && e.target.closest('.g-sequencia .pt,.g-camadas .pt');
       if(!bt||document.body.classList.contains('pt-lupa')) return;
       if(alvo===bt) return;
       esconde(); abrePrev(bt);
     });
     addEventListener(SAI,function(e){
       if(!doMouse(e)) return;
-      var bt=e.target.closest && e.target.closest('.g-sequencia .pt');
+      var bt=e.target.closest && e.target.closest('.g-sequencia .pt,.g-camadas .pt');
       if(bt && bt===alvo) esconde();
     });
     addEventListener('click',esconde,true);
