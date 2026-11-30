@@ -2523,8 +2523,8 @@
      "cap": "O que a demolição das paredes internas devolve: o vão corrido sob a estrutura de madeira original."
     },
     {
-     "x": 0.617,
-     "y": 0.563,
+     "x": 0.6181,
+     "y": 0.559,
      "t": "o salão aberto",
      "imgs": [
       "ref-salao-01.jpg",
@@ -2619,8 +2619,8 @@
      "cap": "Duas salas de atendimento, no mesmo gabarito: o forro baixo e a luz indireta tiram o eco e a luz dura do galpão."
     },
     {
-     "x": 0.598,
-     "y": 0.555,
+     "x": 0.5613,
+     "y": 0.559,
      "t": "o espaço expositivo",
      "imgs": [
       "ref-expo-01.jpg"
@@ -2637,8 +2637,8 @@
      "cap": "A praça descoberta entre as duas alas, à noite: gramado, arborização nova e as portas acesas dos dois lados."
     },
     {
-     "x": 0.526,
-     "y": 0.56,
+     "x": 0.5044,
+     "y": 0.559,
      "t": "a sala de eventos",
      "imgs": [
       "ref-convencoes-01.jpg",
@@ -2658,6 +2658,19 @@
       "ref-passagem-01.jpg"
      ],
      "cap": "A cobertura envidraçada entre os pavilhões, com bancos e canteiros na sombra."
+    },
+    {
+     "x": 0.5995,
+     "y": 0.332,
+     "t": "Estrutura da cobertura",
+     "imgs": [
+      "ref-cobertura-1.jpg",
+      "ref-cobertura-2.jpg"
+     ],
+     "legs": [
+      "A cobertura metálica envidraçada apoiada acima da cobertura original, com os materiais indicados.",
+      "O mesmo encontro, com a estrutura do pergolado e a calha metálica."
+     ]
     }
    ],
    "ptRot": "pontos de mídia",
