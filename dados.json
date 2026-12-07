@@ -110,6 +110,20 @@
      "unid": "telas"
     }
    ]
+  },
+  {
+   "nome": "Museu Dimitri",
+   "pecas": [
+    {
+     "nome": "Museu  Dimitri",
+     "pranchas": 24,
+     "peso": 9.76,
+     "data": "07.12.2026",
+     "href": "museu-dimitri-osasco/apresentacao.html",
+     "frente": "sarasa",
+     "sub": "Conservação e restauro do antigo Chalé Brícola, sede do museu municipal de Osasco."
+    }
+   ]
   }
  ],
  "docs": [
@@ -722,5 +736,5 @@
   "sistemas",
   "superado"
  ],
- "gerado": "2026-11-30T18:29:43+00:00"
+ "gerado": "2026-12-07T16:03:33+00:00"
 }

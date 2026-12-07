@@ -219,6 +219,7 @@ Tabela gerada por `sistemas/gerar-gabaritos.py` a partir do `tpl()` do esqueleto
 | `earth-3d` | onde o projeto está: o globo do Google Earth, girando devagar. Só por link — `gabaritos/mapa-earth-3d.md` | `alt` · `anot` · `cafe` · `cap` · `compacto` · `fluxo` · `fotos` · `fotosRot` · `h2` · **`lat`** · `lead` · **`lng`** · `ruas` · `temas` · `tulha` |
 | `mapa` | o cadastro desenhado, com hover por lote. Exige o objeto `MAP` — `gabaritos/mapa-lotes.md` | `chave` · `hint` · `leg` (2) · `which` |
 | `confronto` | — | `etapas` · **`lados`** |
+| `camadas` | — | `ar` · **`items`** · `pontos` · `ptRot` · `zmRot` · `zooms` |
 <!-- GABARITOS:FIM -->
 
 **Campos de fecho e nota:** `sumario`, `tabela`, `players` e `porte` aceitam

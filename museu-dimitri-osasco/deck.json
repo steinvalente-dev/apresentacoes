@@ -1,0 +1,528 @@
+{
+ "projeto": "Museu Dimitri",
+ "pe": "museu dimitri",
+ "titulo": "<span class=\"sg\">Museu</span><br>Dimitri",
+ "sub": "Conservação e restauro do antigo Chalé Brícola, sede do museu municipal de Osasco.",
+ "kick": "CENTRO · OSASCO",
+ "metas": [
+  [
+   "local",
+   "Osasco · SP"
+  ],
+  [
+   "etapa",
+   "projeto de restauro"
+  ],
+  [
+   "versão",
+   "R00"
+  ]
+ ],
+ "deck": [
+  {
+   "g": "meia",
+   "sangra": 1,
+   "mosaico": 1,
+   "inst": 1,
+   "imgs": [
+    "pacotes/sarasa-sobre/img/obra-11.jpg",
+    "pacotes/sarasa-sobre/img/obra-14.jpg",
+    "pacotes/sarasa-sobre/img/obra-16.jpg",
+    "pacotes/sarasa-sobre/img/obra-17.jpg",
+    "pacotes/sarasa-sobre/img/obra-18.jpg",
+    "pacotes/sarasa-sobre/img/obra-21.jpg",
+    "pacotes/sarasa-sobre/img/obra-23.jpg",
+    "pacotes/sarasa-sobre/img/obra-28.jpg",
+    "pacotes/sarasa-sobre/img/obra-30.jpg",
+    "pacotes/sarasa-sobre/img/obra-32.jpg",
+    "pacotes/sarasa-sobre/img/obra-34.jpg",
+    "pacotes/sarasa-sobre/img/obra-40.jpg",
+    "pacotes/sarasa-sobre/img/obra-47.jpg",
+    "pacotes/sarasa-sobre/img/obra-49.jpg",
+    "pacotes/sarasa-sobre/img/obra-50.jpg",
+    "pacotes/sarasa-sobre/img/obra-55.jpg",
+    "pacotes/sarasa-sobre/img/obra-56.jpg",
+    "pacotes/sarasa-sobre/img/obra-57.jpg",
+    "pacotes/sarasa-sobre/img/obra-58.jpg",
+    "pacotes/sarasa-sobre/img/obra-59.jpg",
+    "pacotes/sarasa-sobre/img/obra-66.jpg",
+    "pacotes/sarasa-sobre/img/obra-67.jpg",
+    "pacotes/sarasa-sobre/img/obra-82.jpg"
+   ],
+   "estados": [
+    {
+     "kick": "um pouco sobre o estúdio Sarasá",
+     "t": "setenta anos de ofício",
+     "serif": 1,
+     "lead": "Uma casa de ofício fundada em 1956, no Ipiranga, por um azulejista catalão — hoje na terceira geração.",
+     "manchete": 1,
+     "linha": [
+      [
+       "1939",
+       "Nasce <mark>Gerardo Martin Sarasá</mark> em Arbúcias, Girona, entre o fim da Guerra Civil Espanhola e o começo da Segunda Guerra."
+      ],
+      [
+       "1956",
+       "Chega ao Brasil e funda o <mark>Atelier Artístico Gerardo Sarasá</mark>, com especialidade em azulejaria e vitral."
+      ],
+      [
+       "1970",
+       "Passa aos projetos de <mark>conservação e restauro</mark> do patrimônio edificado."
+      ],
+      [
+       "1980",
+       "Antonio Luís e Marcelo Sarasá Martin assumem a casa, hoje na <mark>terceira geração</mark>."
+      ],
+      [
+       "2002",
+       "No Mosteiro da Luz, é concebida a <mark>Zeladoria do Patrimônio Cultural</mark> como disciplina autônoma — conceituada em 2012 e registrada na Biblioteca Nacional em 2017."
+      ],
+      [
+       "2022",
+       "É fundado o <mark>Instituto Sarasá de Arte, Cultura e Cidadania</mark>."
+      ]
+     ],
+     "lk": 1,
+     "botao": {
+      "t": "visite o nosso site",
+      "url": "https://estudiosarasa.com.br"
+     }
+    }
+   ],
+   "atalho": "sobre a Sarasá"
+  },
+  {
+   "g": "meia",
+   "sangra": 1,
+   "imgs": [
+    "pacotes/sarasa-sobre/img/sarasa-vitral.jpg",
+    "pacotes/sarasa-sobre/img/sarasa-ipiranga.jpg",
+    "pacotes/sarasa-sobre/img/sarasa-cine-sao-luiz.jpg",
+    "pacotes/sarasa-sobre/img/sarasa-mibio.jpg",
+    "pacotes/sarasa-sobre/img/sarasa-estacao-luz.jpg",
+    "pacotes/sarasa-sobre/img/sarasa-campos-novos.jpg",
+    "pacotes/sarasa-sobre/img/sarasa-olinda.jpg",
+    "pacotes/sarasa-sobre/img/sarasa-itu.jpg",
+    "pacotes/sarasa-sobre/img/sarasa-casa-artesao.jpg",
+    "pacotes/sarasa-sobre/img/sarasa-barra-grande.jpg"
+   ],
+   "legs": [
+    "Vitral · conservação e restauro",
+    "Museu do Ipiranga · São Paulo, SP",
+    "Cine São Luiz · Recife, PE",
+    "MiBIO, Museu Interativo da Biodiversidade · Campo Grande, MS",
+    "Estação da Luz · São Paulo, SP",
+    "Fazenda Campos Novos · Cabo Frio, RJ",
+    "Sociedade Beneficente de Artistas e Operários de Olinda · Olinda, PE",
+    "Museu de Energia de Itu · Itu, SP",
+    "Casa do Artesão · Campo Grande, MS",
+    "Fortaleza da Barra Grande · Guarujá, SP"
+   ],
+   "estados": [
+    {
+     "kick": "o que fazemos",
+     "t": "serviços",
+     "cap": "<p><b>Projetos</b>Conservação e restauro · adequação de uso · expografia.</p><p><b>Investigação</b>Prospecções · pesquisa técnico-científica · consultoria.</p><p><b>Ofícios</b>Vitral · azulejaria · argamassa e pintura tradicionais · modelação · marcenaria · cantaria.</p><p><b>Execução</b>Intervenções de conservação e restauro.</p><p><b>Transmissão</b>Oficinas · educação patrimonial · zeladoria.</p>",
+     "servicos": 1,
+     "serif": 1,
+     "lead": "Cinco frentes, da prospecção ao ofício executado na obra."
+    }
+   ],
+   "espelho": 1
+  },
+  {
+   "g": "viva",
+   "src": "../modulos/mapa-atuacao-sarasa.html",
+   "recarrega": 1,
+   "semtopo": 1,
+   "alt": "Mapa de atuação do Estúdio Sarasá: 35 imóveis em São Paulo e obras em nove estados",
+   "h2": "onde atuamos",
+   "cap": "abrindo o mapa de atuação"
+  },
+  {
+   "g": "capa"
+  },
+  {
+   "g": "sumario",
+   "t": "índice da apresentação",
+   "itens": [
+    [
+     "01",
+     "introdução",
+     "O voo e o lugar."
+    ],
+    [
+     "02",
+     "contexto histórico",
+     "Da olaria ao museu: a casa e quem viveu nela.",
+     [
+      "o território",
+      "os moradores",
+      "a arquitetura"
+     ]
+    ],
+    [
+     "03",
+     "diagnóstico",
+     "O estado da casa, sistema por sistema."
+    ],
+    [
+     "04",
+     "diretrizes de restauro",
+     "O que se faz em cada sistema."
+    ],
+    [
+     "05",
+     "visão de futuro",
+     "O museu que a casa pode voltar a ser."
+    ]
+   ]
+  },
+  {
+   "g": "divisor",
+   "div": 1,
+   "terra": 1,
+   "fundo": 1,
+   "sec": "introdução",
+   "dn": "01",
+   "dt": "introdução",
+   "ds": "Um lugar que entrou na história da aviação."
+  },
+  {
+   "g": "cheia",
+   "src": "voo-sao-paulo.jpg",
+   "h2": "daqui decolou o primeiro voo da América Latina",
+   "cap": "7 de janeiro de 1910 · 103 m em 6,18 s · o monoplano “São Paulo”, de Dimitri Sensaud de Lavaud, montado nesta casa."
+  },
+  {
+   "g": "earth-3d",
+   "lat": -23.5296382,
+   "lng": -46.7880081,
+   "alt": 420,
+   "compacto": 1,
+   "kick": "o lugar",
+   "h2": "Museu Dimitri Sensaud de Lavaud",
+   "lead": "Av. dos Autonomistas · Centro · Osasco",
+   "temas": [
+    {
+     "bt": "o sítio",
+     "t": "o sítio",
+     "itens": [
+      [
+       "01",
+       "<b>No alto da colina.</b> A casa domina a avenida."
+      ],
+      [
+       "02",
+       "<b>Lote vizinho do outro lado da via.</b> Faz parte da propriedade."
+      ],
+      [
+       "03",
+       "<b>Centro de Osasco.</b> A poucos minutos da estação."
+      ]
+     ]
+    }
+   ],
+   "cap": "Antigo Chalé Brícola, sede do museu municipal desde 1976.",
+   "fotos": [
+    {
+     "src": "fachada-hoje.jpg",
+     "cap": "A fachada hoje."
+    },
+    {
+     "src": "varanda.jpg",
+     "cap": "A varanda perimetral."
+    },
+    {
+     "src": "interior.jpg",
+     "cap": "Sala de exposição no térreo."
+    }
+   ]
+  },
+  {
+   "g": "divisor",
+   "div": 2,
+   "terra": 1,
+   "fundo": 1,
+   "sec": "contexto histórico",
+   "dn": "02",
+   "dt": "contexto histórico",
+   "ds": "Da olaria ao museu: a casa e quem viveu nela."
+  },
+  {
+   "g": "lista",
+   "largo": 1,
+   "kick": "o território",
+   "t": "do rio à ferrovia",
+   "src": "ferrovia.jpg",
+   "alt": "A estação, a via férrea e a fábrica em Osasco",
+   "leg": "A fábrica, a via férrea e a estação · acervo Hagop Garagem",
+   "itens": [
+    [
+     "01",
+     "<b>O Tietê, antigo Anhembi.</b> Rota dos povos originários e das bandeiras."
+    ],
+    [
+     "02",
+     "<b>1895 · a estação Osasco.</b> Antônio Agú a ergue no km 16 da Sorocabana."
+    ],
+    [
+     "03",
+     "<b>A olaria vira indústria.</b> Dela saem os tijolos e as telhas do chalé."
+    ]
+   ]
+  },
+  {
+   "g": "sequencia",
+   "kick": "a casa e seus moradores",
+   "sangra": 1,
+   "guarda": 1,
+   "items": [
+    {
+     "src": "planta-osasco-1899.jpg",
+     "t": "1898 · Giovanni Brícola",
+     "cap": "O banqueiro encomenda a casa de veraneio a Agú. Na planta de 1899, a “chácara e parque do Sr. João Briccola”."
+    },
+    {
+     "src": "familia-lavaud.jpg",
+     "t": "1903 · Barão Sensaud de Lavaud",
+     "cap": "O industrial da cerâmica passa a morar no chalé. O filho, Dimitri, monta ali o avião."
+    },
+    {
+     "src": "jornal-1910.jpg",
+     "t": "1910 · o voo",
+     "cap": "103 metros em seis segundos. Primeiro voo da América Latina."
+    },
+    {
+     "src": "chale-esther.jpg",
+     "t": "1916 · “Chalé Esther”",
+     "cap": "Júlio Silva, líder autonomista, faz da casa ponto de encontro da cidade."
+    },
+    {
+     "src": "chale-1946.jpg",
+     "t": "1929 · Dante Battiston",
+     "cap": "O gerente da fábrica de fósforos mora no chalé até os anos 1940."
+    },
+    {
+     "src": "abandono-1970.jpg",
+     "t": "anos 1960–70 · abandono",
+     "cap": "Vazia, à venda e tomada pelo mato."
+    },
+    {
+     "src": "reforma-1975.jpg",
+     "t": "1974–76 · salvaguarda",
+     "cap": "Desapropriada pela Prefeitura e restaurada. Vira museu em 1976."
+    },
+    {
+     "src": "museu-noturno.jpg",
+     "t": "o museu",
+     "cap": "Museu Municipal Dimitri Sensaud de Lavaud: a memória de Osasco."
+    }
+   ]
+  },
+  {
+   "g": "lista",
+   "largo": 1,
+   "kick": "a arquitetura",
+   "t": "um chalé eclético",
+   "src": "fachada-hoje.jpg",
+   "alt": "Fachada principal do museu",
+   "leg": "Fachada principal · acervo Estúdio Sarasá, 2026",
+   "itens": [
+    [
+     "01",
+     "<b>Influência alpina.</b> Telhado íngreme em telha francesa, com mansardas."
+    ],
+    [
+     "02",
+     "<b>Porão alto e varanda perimetral.</b> A casa se eleva e se abre em volta."
+    ],
+    [
+     "03",
+     "<b>Gradis de ferro fundido.</b> Com símbolos Adinkra entre os ornatos."
+    ]
+   ]
+  },
+  {
+   "g": "divisor",
+   "div": 3,
+   "terra": 1,
+   "fundo": 1,
+   "sec": "diagnóstico",
+   "dn": "03",
+   "dt": "diagnóstico",
+   "ds": "O estado da casa, sistema por sistema."
+  },
+  {
+   "g": "frase",
+   "esc": 1,
+   "kick": "o veredito",
+   "t": "estado de conservação bom.<br>nenhum problema estrutural."
+  },
+  {
+   "g": "prancha",
+   "cols": 4,
+   "top": {
+    "h2": "o que o tempo fez"
+   },
+   "items": [
+    {
+     "src": "dano-cobertura.jpg",
+     "cap": "cobertura · telhas soltas",
+     "ar": "0.85"
+    },
+    {
+     "src": "dano-reboco.jpg",
+     "cap": "alvenarias · umidade",
+     "ar": "0.85"
+    },
+    {
+     "src": "dano-esquadria.jpg",
+     "cap": "esquadrias · ressecamento",
+     "ar": "0.85"
+    },
+    {
+     "src": "dano-metal.jpg",
+     "cap": "metais · oxidação",
+     "ar": "0.85"
+    }
+   ]
+  },
+  {
+   "g": "prancha",
+   "cols": 2,
+   "tipo": "desenho",
+   "top": {
+    "h2": "mapeamento de danos"
+   },
+   "items": [
+    {
+     "src": "",
+     "cap": "fachada norte",
+     "ar": "2.2"
+    },
+    {
+     "src": "",
+     "cap": "fachada sul",
+     "ar": "2.2"
+    },
+    {
+     "src": "",
+     "cap": "fachada leste",
+     "ar": "2.2"
+    },
+    {
+     "src": "",
+     "cap": "fachada oeste",
+     "ar": "2.2"
+    }
+   ]
+  },
+  {
+   "g": "duo",
+   "kick": "a investigação",
+   "t": "o que a casa revela",
+   "figs": [
+    [
+     "argamassas",
+     "argamassa.jpg",
+     "Amostras coletadas em três pontos para definir o traço da recomposição.",
+     ""
+    ],
+    [
+     "cores",
+     "prospeccao.jpg",
+     "Prospecção estratigráfica: as camadas de pintura, da original à atual.",
+     ""
+    ]
+   ],
+   "leg": "Coleta e prospecção · acervo Estúdio Sarasá, 2026"
+  },
+  {
+   "g": "divisor",
+   "div": 4,
+   "terra": 1,
+   "fundo": 1,
+   "sec": "diretrizes",
+   "dn": "04",
+   "dt": "diretrizes de restauro",
+   "ds": "O que se faz em cada sistema."
+  },
+  {
+   "g": "lista",
+   "largo": 1,
+   "kick": "intervenção mínima",
+   "t": "o que se faz",
+   "itens": [
+    [
+     "01",
+     "<b>Cobertura.</b> Revisar, reaproveitar as telhas originais, imunizar o madeiramento."
+    ],
+    [
+     "02",
+     "<b>Argamassas e pintura.</b> Recompor com material compatível com o original, na cor prospectada."
+    ],
+    [
+     "03",
+     "<b>Esquadrias.</b> Restaurar em oficina; próteses em madeira compatível."
+    ],
+    [
+     "04",
+     "<b>Metais.</b> Tratar a corrosão e repor as peças faltantes."
+    ],
+    [
+     "05",
+     "<b>Pisos e forros.</b> Limpar, rejuntar e repor peças iguais às existentes."
+    ]
+   ]
+  },
+  {
+   "g": "divisor",
+   "div": 5,
+   "terra": 1,
+   "fundo": 1,
+   "sec": "visão de futuro",
+   "dn": "05",
+   "dt": "visão de futuro",
+   "ds": "O museu que a casa pode voltar a ser."
+  },
+  {
+   "g": "lista",
+   "largo": 1,
+   "kick": "próximos passos",
+   "t": "um museu para a cidade",
+   "src": "varanda.jpg",
+   "alt": "A varanda do museu",
+   "leg": "A varanda perimetral · acervo Estúdio Sarasá, 2026",
+   "itens": [
+    [
+     "01",
+     "<b>Acessibilidade.</b> Acesso a todos os pavimentos, na fase seguinte."
+    ],
+    [
+     "02",
+     "<b>Bloco de apoio.</b> Novo, no lugar dos sanitários atuais."
+    ],
+    [
+     "03",
+     "<b>Café.</b> Na casa, com mesas na varanda voltadas para Osasco."
+    ],
+    [
+     "04",
+     "<b>Estacionamento.</b> No lote vizinho."
+    ],
+    [
+     "05",
+     "<b>Museografia.</b> Dimitri e a história de Osasco no centro da visita."
+    ]
+   ]
+  },
+  {
+   "g": "frase",
+   "esc": 1,
+   "trama": 1,
+   "kick": "o fecho",
+   "t": "a casa de onde<br>Osasco aprendeu a voar"
+  }
+ ]
+}
