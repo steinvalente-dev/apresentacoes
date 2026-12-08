@@ -116,8 +116,8 @@
    "pecas": [
     {
      "nome": "Museu  Dimitri",
-     "pranchas": 24,
-     "peso": 9.76,
+     "pranchas": 25,
+     "peso": 10.47,
      "data": "08.12.2026",
      "href": "museu-dimitri-osasco/apresentacao.html",
      "frente": "sarasa",
@@ -736,5 +736,5 @@
   "sistemas",
   "superado"
  ],
- "gerado": "2026-12-08T22:57:39+00:00"
+ "gerado": "2026-12-08T22:59:36+00:00"
 }

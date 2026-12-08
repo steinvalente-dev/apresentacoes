@@ -195,6 +195,29 @@
    "cap": "Inventor, Dimitri Sensaud de Lavaud montou nesta casa o monoplano “São Paulo”. 7 de janeiro de 1910: o primeiro voo da América Latina."
   },
   {
+   "g": "lista",
+   "largo": 1,
+   "kick": "o sonho de ir além",
+   "t": "o inventor",
+   "src": "jornal-1910.jpg",
+   "alt": "Página de jornal de 1910 sobre o voo de Dimitri",
+   "leg": "O Estado de S. Paulo, 1910 · acervo INCAER",
+   "itens": [
+    [
+     "01",
+     "<b>O avião e o motor.</b> Projetados e construídos no Brasil, em 1910."
+    ],
+    [
+     "02",
+     "<b>O câmbio automático.</b> Nos anos 1920, em Paris, um carro próprio com transmissão automática — princípio estudado pela Citroën."
+    ],
+    [
+     "03",
+     "<b>Cerca de 1.200 patentes.</b> Uma vida inteira de invenção."
+    ]
+   ]
+  },
+  {
    "g": "earth-3d",
    "lat": -23.5296382,
    "lng": -46.7880081,
