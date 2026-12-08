@@ -149,7 +149,7 @@
     [
      "01",
      "introdução",
-     "O voo e o lugar."
+     "O sonho de voar e o lugar."
     ],
     [
      "02",
@@ -186,13 +186,13 @@
    "sec": "introdução",
    "dn": "01",
    "dt": "introdução",
-   "ds": "Um lugar que entrou na história da aviação."
+   "ds": "O sonho de ir além começou aqui."
   },
   {
    "g": "cheia",
    "src": "voo-sao-paulo.jpg",
-   "h2": "daqui decolou o primeiro voo da América Latina",
-   "cap": "7 de janeiro de 1910 · 103 m em 6,18 s · o monoplano “São Paulo”, de Dimitri Sensaud de Lavaud, montado nesta casa."
+   "h2": "o sonho de ir além",
+   "cap": "Inventor, Dimitri Sensaud de Lavaud montou nesta casa o monoplano “São Paulo”. 7 de janeiro de 1910: o primeiro voo da América Latina."
   },
   {
    "g": "earth-3d",
@@ -290,8 +290,8 @@
     },
     {
      "src": "jornal-1910.jpg",
-     "t": "1910 · o voo",
-     "cap": "103 metros em seis segundos. Primeiro voo da América Latina."
+     "t": "1910 · o sonho de voar",
+     "cap": "O inventor faz decolar o avião montado aqui: 103 metros, primeiro voo da América Latina."
     },
     {
      "src": "chale-esther.jpg",
@@ -513,7 +513,7 @@
     ],
     [
      "05",
-     "<b>Museografia.</b> Dimitri e a história de Osasco no centro da visita."
+     "<b>Museografia.</b> O sonho de ir além como fio da visita: Dimitri, o inventor."
     ]
    ]
   },
@@ -522,7 +522,7 @@
    "esc": 1,
    "trama": 1,
    "kick": "o fecho",
-   "t": "a casa de onde<br>Osasco aprendeu a voar"
+   "t": "a casa onde Osasco<br>sonhou ir além"
   }
  ]
 }
