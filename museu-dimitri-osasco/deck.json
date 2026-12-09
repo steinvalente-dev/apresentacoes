@@ -199,9 +199,9 @@
    "largo": 1,
    "kick": "o sonho de ir além",
    "t": "o inventor",
-   "src": "jornal-1910.jpg",
-   "alt": "Página de jornal de 1910 sobre o voo de Dimitri",
-   "leg": "O Estado de S. Paulo, 1910 · acervo INCAER",
+   "src": "voo-sao-paulo.jpg",
+   "alt": "O monoplano São Paulo, 1910",
+   "leg": "O monoplano “São Paulo”, 1910 · acervo INCAER",
    "itens": [
     [
      "01",
@@ -412,32 +412,61 @@
    ]
   },
   {
+   "g": "cheia",
+   "claro": 1,
+   "src": "map-legenda.png",
+   "h2": "mapeamento de danos",
+   "cap": "Uma legenda para todas as pranchas: argamassas e esquadrias, danos do material, biológicos e estruturais."
+  },
+  {
    "g": "prancha",
    "cols": 2,
    "tipo": "desenho",
    "top": {
-    "h2": "mapeamento de danos"
+    "h2": "as quatro fachadas"
    },
    "items": [
     {
-     "src": "",
+     "src": "map-fachada-norte.png",
      "cap": "fachada norte",
-     "ar": "2.2"
+     "ar": "1.9"
     },
     {
-     "src": "",
+     "src": "map-fachada-sul.png",
      "cap": "fachada sul",
-     "ar": "2.2"
+     "ar": "1.9"
     },
     {
-     "src": "",
+     "src": "map-fachada-leste.png",
      "cap": "fachada leste",
-     "ar": "2.2"
+     "ar": "1.9"
     },
     {
-     "src": "",
+     "src": "map-fachada-oeste.png",
      "cap": "fachada oeste",
-     "ar": "2.2"
+     "ar": "1.9"
+    }
+   ],
+   "caber": 1
+  },
+  {
+   "g": "prancha",
+   "cols": 2,
+   "tipo": "desenho",
+   "caber": 1,
+   "top": {
+    "h2": "vistas internas, parede por parede"
+   },
+   "items": [
+    {
+     "src": "map-p67.png",
+     "cap": "sala íntima · parede 67 — o arco sob a água do telhado",
+     "ar": "1.35"
+    },
+    {
+     "src": "map-p41.png",
+     "cap": "hall superior · parede 41",
+     "ar": "1.35"
     }
    ]
   },
